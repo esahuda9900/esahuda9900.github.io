@@ -304,7 +304,6 @@ E<span class="text-emerald-200">.</span>
 <a href="#videos" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Video</a>
 <a href="#essays" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Essay</a>
 <a href="#karier" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Karier</a>
-<a href="#komunitas" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Ruang 20-an</a>
 <a href="#platform" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Platform</a>
 </nav>
 <!-- Right Actions -->
@@ -601,78 +600,6 @@ Banyak anak 20-an bukan kurang pinter atau kurang kerja keras. Sering kali kepal
 <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Otomasi & AI</span>
 <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Heavy Equipment</span>
 </div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- RUANG 20-AN: INTERACTIVE GUESTBOOK, NEWSLETTER & BACKEND READY -->
-<section id="komunitas" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 reveal">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-<!-- Left: Guestbook / Curhat & Diskusi (7 cols) -->
-<div class="lg:col-span-7 editorial-card rounded-3xl p-7 sm:p-9">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-<div>
-<div class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 mb-1 flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-[ RUANG 20-AN // GUESTBOOK & DISKUSI ]
-</div>
-<h2 class="text-2xl sm:text-3xl font-black text-slate-900">Titip Pesan atau Request Topik</h2>
-</div>
-<span id="dbModeBadge" class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-center">
-Google Drive / Sheets Ready
-</span>
-</div>
-<!-- Submission Form -->
-<form id="guestbookForm" class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 mb-6 space-y-3.5">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<input id="gbName" type="text" required maxlength="40" placeholder="Nama atau handle lo (mis. @budi)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-emerald-500 focus:outline-none text-sm" />
-<select id="gbTag" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-emerald-500 focus:outline-none text-sm font-medium text-slate-700">
-<option value="Request Topik">Request Topik Video</option>
-<option value="Curhat Kerja">Curhat Dunia Kerja</option>
-<option value="Sistem & AI">Tanya Sistem & AI</option>
-<option value="Sapaan">Sapa Esahuda</option>
-</select>
-</div>
-<textarea id="gbMessage" required rows="2" maxlength="240" placeholder="Tulis pesan, unek-unek umur 20-an, atau ide topik yang pengen dibedah..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-emerald-500 focus:outline-none text-sm resize-none"></textarea>
-<div class="flex items-center justify-between gap-3">
-<span class="text-xs text-slate-500">Pesan otomatis masuk ke Google Sheet di Google Drive Esahuda (saat Web App URL sudah ditempel di app.js).</span>
-<button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0">
-<i data-lucide="send" class="w-4 h-4"></i>
-<span>Kirim Pesan</span>
-</button>
-</div>
-</form>
-<!-- Live Messages List -->
-<div id="guestbookList" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
-<!-- Populated by JS -->
-</div>
-</div>
-<!-- Right: Newsletter + Bookmark Saved + Backend Status Card (5 cols) -->
-<div class="lg:col-span-5 flex flex-col gap-6">
-<!-- Newsletter Box -->
-<div class="editorial-card rounded-3xl p-7 bg-slate-900 text-white border-slate-800">
-<div class="font-mono text-xs text-emerald-400 font-bold uppercase tracking-widest mb-2">[ NEWSLETTER ESAHUDA ]</div>
-<h3 class="text-2xl font-black mb-2">Dapet Essay & Template AI Baru</h3>
-<p class="text-sm text-slate-300 leading-relaxed mb-5">Bukan spam harian. Cuma ringkasan riset psikologi 20-an dan template sistem kerja yang beneran kepake.</p>
-<form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5">
-<input id="nlEmail" type="email" required placeholder="emailkamu@gmail.com" class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none text-sm" />
-<button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors shrink-0">Gabung</button>
-</form>
-<div id="nlCountText" class="mt-3 font-mono text-xs text-emerald-300/90">Status: Siap menerima subscriber baru</div>
-</div>
-<!-- Saved Bookmarks & Backend Info -->
-<div class="vintage-note rounded-3xl p-6 pt-7">
-<div class="pushpin absolute -top-2 left-8"></div>
-<div class="flex items-center justify-between mb-3">
-<span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-900/80">[ ARSIP TERSIMPAN LO ]</span>
-<span id="savedCountBadge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900">0 item</span>
-</div>
-<div id="savedList" class="text-sm text-slate-800 space-y-2 mb-4">
-<p class="text-xs text-amber-950/75">Belum ada video atau essay yang lo simpan. Klik ikon bookmark di kartu video/essay biar masuk daftar baca nanti.</p>
-</div>
-<div class="pt-3 border-t border-amber-900/15 text-[11px] text-amber-950/80 leading-relaxed">
-<strong>Database Google Drive:</strong> Web ini terhubung ke <strong>Google Sheets</strong> lewat Google Apps Script (file <code>google-apps-script.gs</code>). Setiap pesan Ruang 20-an & subscriber langsung masuk jadi baris baru di Google Drive lo tanpa perlu bikin akun Supabase.
 </div>
 </div>
 </div>

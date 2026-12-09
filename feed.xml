@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Esahuda Rizqi Nugraha (Esahuda) | Psikologi 20-an &amp; Sistem AI</title>
+    <link>https://esahuda9900.github.io/</link>
+    <description>Esai psikologi harian, realita pekerja usia 20-an, dan sistem kerja AI oleh Esahuda Rizqi Nugraha (@esahudarn).</description>
+    <language>id-ID</language>
+    <lastBuildDate>Wed, 09 Dec 2026 16:05:00 +0700</lastBuildDate>
+    <atom:link href="https://esahuda9900.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Profil &amp; Biografi Resmi Esahuda Rizqi Nugraha (Esahuda)</title>
+      <link>https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html</link>
+      <guid isPermaLink="true">https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html</guid>
+      <pubDate>Wed, 09 Dec 2026 15:10:00 +0700</pubDate>
+      <description>Profil resmi Esahuda Rizqi Nugraha (@esahudarn): kreator video essay psikologi pekerja usia 20-an, Technical Warranty Administrator, dan alumni D3 Teknik Mesin Politeknik Negeri Jakarta.</description>
+    </item>
+    <item>
+      <title>Tidur 8 Jam Tapi Tetap Capek? Ini Alasan Burnout Susah Hilang</title>
+      <link>https://esahuda9900.github.io/essay/burnout-pekerja-20an.html</link>
+      <guid isPermaLink="true">https://esahuda9900.github.io/essay/burnout-pekerja-20an.html</guid>
+      <pubDate>Wed, 09 Dec 2026 10:20:00 +0700</pubDate>
+      <description>Kenapa pekerja usia 20-an tetap merasa lelah meski sudah libur dan tidur 8 jam? Membedah psikologi burnout, Zeigarnik Effect, dan pemulihan energi mental.</description>
+    </item>
+    <item>
+      <title>Jebakan Self-Reward dan FOMO di Usia 20-an</title>
+      <link>https://esahuda9900.github.io/essay/self-reward-dan-fomo.html</link>
+      <guid isPermaLink="true">https://esahuda9900.github.io/essay/self-reward-dan-fomo.html</guid>
+      <pubDate>Wed, 09 Dec 2026 10:20:00 +0700</pubDate>
+      <description>Bedah psikologi finansial anak 20-an: membedakan self-reward yang sehat dengan pelarian stres dan FOMO.</description>
+    </item>
+    <item>
+      <title>Kerja Cerdas Pakai Sistem dan AI Tanpa Kehilangan Arah</title>
+      <link>https://esahuda9900.github.io/essay/kerja-cerdas-sistem-dan-ai.html</link>
+      <guid isPermaLink="true">https://esahuda9900.github.io/essay/kerja-cerdas-sistem-dan-ai.html</guid>
+      <pubDate>Wed, 09 Dec 2026 10:20:00 +0700</pubDate>
+      <description>Panduan membangun sistem kerja dan otomasi AI agar pekerjaan rutin lebih cepat tanpa mengorbankan kualitas.</description>
+    </item>
+  </channel>
+</rss>

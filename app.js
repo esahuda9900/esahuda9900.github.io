@@ -683,134 +683,198 @@ document.getElementById('readingProgressBar').style.width = pct + '%';
 });
 // ==================== STUDIO CITY-POP LO-FI AUDIO + SMART AUTOPLAY ====================
 const TRACKS = [
-{ name: 'Golden Hour City-Pop', rate: 1.0 },
-{ name: 'Slowed & Cozy (0.88x)', rate: 0.88 },
-{ name: 'Upbeat Focus (1.06x)', rate: 1.06 }
+  { name: 'Golden Hour City-Pop', rate: 1.0 },
+  { name: 'Slowed & Cozy (0.88x)', rate: 0.88 },
+  { name: 'Upbeat Focus (1.06x)', rate: 1.06 }
 ];
 const bgmAudio = document.getElementById('bgmAudio');
-if (bgmAudio && window.BGM_P1 && !bgmAudio.src) { bgmAudio.src = "data:audio/mp4;base64," + window.BGM_P1 + (window.BGM_P2 || ""); }
 let isPlayingMusic = false;
 let userPausedManually = false;
 let trackIdx = 0;
 let fadeInterval = null;
+let unlockBound = false;
+
+function initAudioSource() {
+  if (!bgmAudio || bgmAudio.dataset.ready === '1') return;
+  const b64 = (window.BGM_P1 || '') + (window.BGM_P2 || '');
+  if (!b64) return;
+  try {
+    const binStr = atob(b64);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+    const blob = new Blob([bytes], { type: 'audio/mp4' });
+    bgmAudio.src = URL.createObjectURL(blob);
+  } catch (e) {
+    bgmAudio.src = 'data:audio/mp4;base64,' + b64;
+  }
+  bgmAudio.load();
+  bgmAudio.dataset.ready = '1';
+}
+
 function getTargetVol() {
-const el = document.getElementById('dockVolume');
-return el ? Math.max(0.05, (Number(el.value) / 100) * 0.65) : 0.35;
+  const el = document.getElementById('dockVolume');
+  return el ? Math.max(0.05, (Number(el.value) / 100) * 0.65) : 0.35;
 }
+
 function fadeAudioIn() {
-if (!bgmAudio) return;
-clearInterval(fadeInterval);
-const target = getTargetVol();
-bgmAudio.volume = 0.02;
-fadeInterval = setInterval(() => {
-if (!isPlayingMusic) { clearInterval(fadeInterval); return; }
-if (bgmAudio.volume + 0.04 >= target) {
-bgmAudio.volume = target;
-clearInterval(fadeInterval);
-} else {
-bgmAudio.volume = Math.min(1, bgmAudio.volume + 0.04);
+  if (!bgmAudio) return;
+  clearInterval(fadeInterval);
+  const target = getTargetVol();
+  bgmAudio.volume = 0.04;
+  fadeInterval = setInterval(() => {
+    if (!isPlayingMusic) { clearInterval(fadeInterval); return; }
+    if (bgmAudio.volume + 0.05 >= target) {
+      bgmAudio.volume = target;
+      clearInterval(fadeInterval);
+    } else {
+      bgmAudio.volume = Math.min(1, bgmAudio.volume + 0.05);
+    }
+  }, 45);
 }
-}, 45);
+
+function removeUnlockListeners() {
+  if (!unlockBound) return;
+  unlockBound = false;
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+    window.removeEventListener(ev, unlockAudio)
+  );
 }
+
 function updateMusicUI() {
-const dockIcon = document.getElementById('dockPlayIcon');
-const navLabel = document.getElementById('navMusicLabel');
-const dockEq = document.getElementById('dockEq');
-const autoHint = document.getElementById('dockAutoHint');
-document.getElementById('dockTrackName').textContent = TRACKS[trackIdx].name;
-if (isPlayingMusic) {
-dockIcon.setAttribute('data-lucide', 'pause');
-navLabel.textContent = 'Musik On';
-dockEq.classList.remove('opacity-35');
-dockEq.classList.add('opacity-100');
-if (autoHint) autoHint.classList.add('hidden');
-} else {
-dockIcon.setAttribute('data-lucide', 'play');
-navLabel.textContent = 'Musik Off';
-dockEq.classList.add('opacity-35');
-dockEq.classList.remove('opacity-100');
-if (autoHint && !userPausedManually) autoHint.classList.remove('hidden');
+  const playSvg = document.getElementById('dockIconPlay');
+  const pauseSvg = document.getElementById('dockIconPause');
+  const navLabel = document.getElementById('navMusicLabel');
+  const dockEq = document.getElementById('dockEq');
+  const autoHint = document.getElementById('dockAutoHint');
+  const trackNameEl = document.getElementById('dockTrackName');
+  if (trackNameEl) trackNameEl.textContent = TRACKS[trackIdx].name;
+  if (isPlayingMusic) {
+    if (playSvg) playSvg.classList.add('hidden');
+    if (pauseSvg) pauseSvg.classList.remove('hidden');
+    if (navLabel) navLabel.textContent = 'Musik On';
+    if (dockEq) { dockEq.classList.remove('opacity-35'); dockEq.classList.add('opacity-100'); }
+    if (autoHint) autoHint.classList.add('hidden');
+  } else {
+    if (playSvg) playSvg.classList.remove('hidden');
+    if (pauseSvg) pauseSvg.classList.add('hidden');
+    if (navLabel) navLabel.textContent = 'Musik Off';
+    if (dockEq) { dockEq.classList.add('opacity-35'); dockEq.classList.remove('opacity-100'); }
+    if (autoHint) {
+      if (userPausedManually) autoHint.classList.add('hidden');
+      else autoHint.classList.remove('hidden');
+    }
+  }
 }
-if (window.lucide) lucide.createIcons();
-}
+
 async function playBGM(silentToast) {
-if (!bgmAudio) return false;
-try {
-bgmAudio.playbackRate = TRACKS[trackIdx].rate;
-bgmAudio.preservesPitch = true;
-await bgmAudio.play();
-isPlayingMusic = true;
-userPausedManually = false;
-fadeAudioIn();
-updateMusicUI();
-if (!silentToast) showToast('Memutar ' + TRACKS[trackIdx].name);
-return true;
-} catch (err) {
-isPlayingMusic = false;
-updateMusicUI();
-return false;
+  initAudioSource();
+  if (!bgmAudio || !bgmAudio.src) {
+    if (!silentToast) showToast('Audio sedang dimuat, coba klik sekali lagi.');
+    return false;
+  }
+  try {
+    bgmAudio.playbackRate = TRACKS[trackIdx].rate;
+    bgmAudio.preservesPitch = true;
+    await bgmAudio.play();
+    isPlayingMusic = true;
+    userPausedManually = false;
+    removeUnlockListeners();
+    fadeAudioIn();
+    updateMusicUI();
+    if (!silentToast) showToast('Memutar ' + TRACKS[trackIdx].name);
+    return true;
+  } catch (err) {
+    isPlayingMusic = false;
+    updateMusicUI();
+    return false;
+  }
 }
+
+function pauseBGM(silentToast) {
+  if (!bgmAudio) return;
+  clearInterval(fadeInterval);
+  bgmAudio.pause();
+  isPlayingMusic = false;
+  userPausedManually = true;
+  removeUnlockListeners();
+  updateMusicUI();
+  if (!silentToast) showToast('Musik dijeda');
 }
-function pauseBGM() {
-if (!bgmAudio) return;
-clearInterval(fadeInterval);
-bgmAudio.pause();
-isPlayingMusic = false;
-userPausedManually = true;
-updateMusicUI();
-}
+
 function toggleMusic() {
-if (isPlayingMusic) {
-pauseBGM();
-} else {
-playBGM(false);
+  if (isPlayingMusic) {
+    pauseBGM(false);
+  } else {
+    playBGM(false);
+  }
 }
+
+async function unlockAudio(e) {
+  if (e && e.target && e.target.closest && e.target.closest('#musicDock, #navMusicBtn')) {
+    removeUnlockListeners();
+    return;
+  }
+  if (userPausedManually || isPlayingMusic) {
+    removeUnlockListeners();
+    return;
+  }
+  const ok = await playBGM(true);
+  if (ok) removeUnlockListeners();
 }
-document.getElementById('dockPlayBtn').addEventListener('click', (e) => {
-e.stopPropagation();
-toggleMusic();
-});
-document.getElementById('navMusicBtn').addEventListener('click', (e) => {
-e.stopPropagation();
-toggleMusic();
-});
-document.getElementById('dockNextTrackBtn').addEventListener('click', (e) => {
-e.stopPropagation();
-trackIdx = (trackIdx + 1) % TRACKS.length;
-if (bgmAudio) {
-bgmAudio.playbackRate = TRACKS[trackIdx].rate;
-bgmAudio.preservesPitch = true;
+
+initAudioSource();
+
+const dockPlayBtnEl = document.getElementById('dockPlayBtn');
+if (dockPlayBtnEl) {
+  dockPlayBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMusic();
+  });
 }
-if (!isPlayingMusic) {
-playBGM(true);
+const navMusicBtnEl = document.getElementById('navMusicBtn');
+if (navMusicBtnEl) {
+  navMusicBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMusic();
+  });
 }
-updateMusicUI();
-showToast('Vibe diganti ke ' + TRACKS[trackIdx].name);
-});
-document.getElementById('dockVolume').addEventListener('input', () => {
-if (bgmAudio && isPlayingMusic) {
-clearInterval(fadeInterval);
-bgmAudio.volume = getTargetVol();
+const dockNextBtnEl = document.getElementById('dockNextTrackBtn');
+if (dockNextBtnEl) {
+  dockNextBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    trackIdx = (trackIdx + 1) % TRACKS.length;
+    if (bgmAudio) {
+      bgmAudio.playbackRate = TRACKS[trackIdx].rate;
+      bgmAudio.preservesPitch = true;
+    }
+    if (!isPlayingMusic) {
+      playBGM(true);
+    }
+    updateMusicUI();
+    showToast('Vibe diganti ke ' + TRACKS[trackIdx].name);
+  });
 }
-});
+const dockVolEl = document.getElementById('dockVolume');
+if (dockVolEl) {
+  dockVolEl.addEventListener('input', () => {
+    if (bgmAudio && isPlayingMusic) {
+      clearInterval(fadeInterval);
+      bgmAudio.volume = getTargetVol();
+    }
+  });
+}
+
 // Smart Autoplay: coba langsung nyala saat load; kalau diblokir browser,
-// otomatis langsung nyala mulus di sentuhan/klik pertama di mana saja.
+// otomatis nyala di sentuhan/klik pertama di luar tombol dock (biar nggak bentrok sama tombol play).
 window.addEventListener('load', async () => {
-const started = await playBGM(true);
-if (!started) {
-const unlockAudio = async () => {
-if (userPausedManually || isPlayingMusic) return;
-const ok = await playBGM(true);
-if (ok) {
-['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
-window.removeEventListener(ev, unlockAudio)
-);
-}
-};
-['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
-window.addEventListener(ev, unlockAudio, { passive: true })
-);
-}
+  initAudioSource();
+  const started = await playBGM(true);
+  if (!started && !userPausedManually) {
+    unlockBound = true;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+      window.addEventListener(ev, unlockAudio, { passive: true })
+    );
+  }
 });
 // ==================== DATABASE GOOGLE DRIVE (GOOGLE SHEETS WEB APP) ====================
 // Tempel Web App URL dari Google Apps Script di sini biar semua pesan & email langsung masuk ke Google Sheet lo!
@@ -903,7 +967,7 @@ showToast(synced ? 'Pesan masuk ke Google Sheets Esahuda!' : 'Pesan lo berhasil 
 function renderNewsletterStatus() {
 const el = document.getElementById('nlCountText');
 el.textContent = subscribers.length > 0
-? `Tersimpan ${subscribers.length} email (siap sinkron ke Google Sheets).`
+? (GOOGLE_SHEETS_WEBAPP_URL ? `Tersimpan ${subscribers.length} email (tersinkron ke Google Sheets).` : `Tersimpan ${subscribers.length} email di browser (pasang URL Apps Script untuk sinkron ke Google Sheets).`)
 : 'Status: Siap menerima subscriber baru';
 }
 document.getElementById('newsletterForm').addEventListener('submit', async (e) => {

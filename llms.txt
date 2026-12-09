@@ -19,6 +19,8 @@
 ## Core Pages
 - [Beranda & Personal Hub Esahuda Rizqi Nugraha](https://esahuda9900.github.io/): Main profile, YouTube video essay showcase, interactive tools, career timeline, and verified platform links.
 - [Profil & Biografi Resmi Esahuda Rizqi Nugraha](https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html): Detailed biography, education at Politeknik Negeri Jakarta, professional career, and official social links.
+- [Technical Case Study: Warranty Monitoring System & Free Service Predictor](https://esahuda9900.github.io/case-study/warranty-ai-systems.html): System architecture, heavy equipment lifecycle workflow (SDLG, Kalmar, Manitou), and HTML + Supabase + Netlify implementation.
+- [Print-Ready Professional Resume](https://esahuda9900.github.io/resume.html): Clean ATS-ready resume synced with LinkedIn and CV.
 - [Esai: Tidur 8 Jam Tapi Tetap Capek? Ini Alasan Burnout Susah Hilang](https://esahuda9900.github.io/essay/burnout-pekerja-20an.html): Psychology essay on burnout in 20-something workers and Zeigarnik Effect.
 - [Esai: Jebakan Self-Reward dan FOMO di Usia 20-an](https://esahuda9900.github.io/essay/self-reward-dan-fomo.html): Behavioral economics essay on self-reward traps and financial FOMO.
 - [Esai: Kerja Cerdas Pakai Sistem dan AI Tanpa Kehilangan Arah](https://esahuda9900.github.io/essay/kerja-cerdas-sistem-dan-ai.html): Practical workflow systems and AI automation guide.

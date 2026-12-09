@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e6f4ee" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="10" fill="#059669"/>
+  <rect x="52" y="48" width="1096" height="534" rx="28" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="92" y="92" width="68" height="68" rx="18" fill="#059669"/>
+  <text x="126" y="140" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="900" fill="#ffffff">E.</text>
+  <text x="180" y="122" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#047857">OFFICIAL PERSONAL HUB // @ESAHUDARN</text>
+  <text x="180" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="19" fill="#64748b">Jakarta &amp; Bekasi, Indonesia</text>
+  <text x="92" y="254" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" fill="#0f172a">Esahuda Rizqi Nugraha</text>
+  <text x="92" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#047857">Alat Berat, Warranty &amp; Sistem AI</text>
+  <text x="92" y="354" font-family="system-ui, -apple-system, sans-serif" font-size="23" fill="#334155">Warranty Process &amp; Claims Analysis (SDLG, Kalmar, Manitou)</text>
+  <text x="92" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="23" fill="#475569">Internal Web Systems, Psikologi Usia 20-an &amp; AI Workflows</text>
+  <rect x="92" y="434" width="268" height="44" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="226" y="462" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#065f46">Heavy Equipment Lifecycle</text>
+  <rect x="374" y="434" width="252" height="44" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="500" y="462" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#065f46">Warranty &amp; SLA Analytics</text>
+  <rect x="640" y="434" width="236" height="44" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="758" y="462" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#065f46">HTML + Supabase + AI</text>
+  <line x1="92" y1="514" x2="1108" y2="514" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="92" y="554" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#0f172a">esahuda9900.github.io</text>
+  <text x="1108" y="554" text-anchor="end" font-family="system-ui, sans-serif" font-size="18" fill="#64748b">Case Studies | Resume | Essays</text>
+</svg>

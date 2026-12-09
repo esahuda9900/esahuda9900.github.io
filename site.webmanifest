@@ -1,0 +1,16 @@
+{
+  "name": "Esahuda Rizqi Nugraha | Official Hub",
+  "short_name": "Esahuda",
+  "description": "Hub resmi Esahuda Rizqi Nugraha (@esahudarn): Warranty Process & Claims Analysis alat berat, sistem kerja AI, dan esai psikologi usia 20-an.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

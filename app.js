@@ -256,20 +256,16 @@ ${v.duration}
 <i data-lucide="youtube" class="w-4 h-4 text-red-600"></i>
 Putar di Studio
 </span>
-<button type="button" data-bookmark-id="vid:${v.id}" data-bookmark-title="${v.title}" class="bookmark-btn p-1.5 rounded-lg hover:bg-emerald-50 text-slate-400 hover:text-emerald-700 transition-colors" title="Simpan ke Arsip">
-<i data-lucide="bookmark" class="w-4 h-4"></i>
-</button>
+<span class="font-mono text-[11px] text-slate-400">YouTube</span>
 </div>
 </div>
 </article>
 `).join('');
 grid.querySelectorAll('[data-video-id]').forEach(card => {
 card.addEventListener('click', (e) => {
-if (e.target.closest('.bookmark-btn')) return;
 openVideoModal(card.dataset.videoId);
 });
 });
-wireBookmarkButtons(grid);
 if (window.lucide) lucide.createIcons();
 }
 // ==================== VIDEO MODAL ====================
@@ -326,11 +322,9 @@ ${e.toolLabel}
 `).join('');
 grid.querySelectorAll('[data-essay-slug]').forEach(card => {
 card.addEventListener('click', (e) => {
-if (e.target.closest('.bookmark-btn')) return;
 openEssayReader(card.dataset.essaySlug);
 });
 });
-wireBookmarkButtons(grid);
 if (window.lucide) lucide.createIcons();
 }
 // ==================== INTERACTIVE ESSAY READER ====================
@@ -876,163 +870,8 @@ window.addEventListener('load', async () => {
     );
   }
 });
-// ==================== DATABASE GOOGLE DRIVE (GOOGLE SHEETS WEB APP) ====================
-// Tempel Web App URL dari Google Apps Script di sini biar semua pesan & email langsung masuk ke Google Sheet lo!
-const GOOGLE_SHEETS_WEBAPP_URL = '';
-const DEFAULT_MESSAGES = [
-{ id: 'm1', name: 'Esahuda', tag: 'Sapaan', msg: 'Selamat datang di Ruang 20-an! Tulis request topik psikologi atau sistem AI yang pengen gua bedah di video berikutnya.', likes: 12, liked: false, time: 'Pinned' },
-{ id: 'm2', name: 'Dimas (Jakarta)', tag: 'Burnout', msg: 'Baru sadar ternyata yang bikin capek bukan kerjanya, tapi grup kantor yang bunyi terus jam 9 malam.', likes: 14, liked: false, time: 'Hari ini' },
-{ id: 'm3', name: 'Nadia (Bekasi)', tag: 'Uang & FOMO', msg: 'Abis hitung kopi sama jajan QRIS pakai kalkulator di atas, kaget banget ternyata tembus 1,6 juta sebulan.', likes: 19, liked: false, time: 'Hari ini' }
-];
-function loadLS(key, fallback) {
-try {
-const raw = localStorage.getItem(key);
-return raw ? JSON.parse(raw) : fallback;
-} catch (e) { return fallback; }
-}
-function saveLS(key, val) {
-try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-}
-let messages = loadLS('esahuda_guestbook_v2', DEFAULT_MESSAGES);
-let subscribers = loadLS('esahuda_subscribers_v2', []);
-let bookmarks = loadLS('esahuda_bookmarks_v2', []);
-async function sendToGoogleSheets(payload) {
-if (!GOOGLE_SHEETS_WEBAPP_URL) return false;
-try {
-await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-method: 'POST',
-mode: 'no-cors',
-headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify(payload)
-});
-return true;
-} catch (e) { return false; }
-}
-async function loadFromGoogleSheets() {
-if (!GOOGLE_SHEETS_WEBAPP_URL) return;
-try {
-const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL);
-const data = await res.json();
-if (data && data.ok && Array.isArray(data.messages) && data.messages.length > 0) {
-messages = data.messages;
-saveLS('esahuda_guestbook_v2', messages);
-renderGuestbook();
-}
-} catch (e) {}
-}
-function renderGuestbook() {
-const list = document.getElementById('guestbookList');
-list.innerHTML = messages.map(m => `
-<div class="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-start justify-between gap-3">
-<div class="min-w-0">
-<div class="flex flex-wrap items-center gap-2 mb-1">
-<span class="font-bold text-slate-900 text-sm">${m.name}</span>
-<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-mono text-[10px] font-semibold">${m.tag}</span>
-<span class="font-mono text-[10px] text-slate-400">${m.time}</span>
-</div>
-<p class="text-sm text-slate-600 leading-relaxed break-words">${m.msg}</p>
-</div>
-<button type="button" data-like-id="${m.id}" class="like-msg-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border ${m.liked ? 'bg-red-50 border-red-200 text-red-600' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-red-200'} text-xs font-semibold transition-colors">
-<i data-lucide="heart" class="w-3.5 h-3.5 ${m.liked ? 'fill-current' : ''}"></i>
-<span>${m.likes}</span>
-</button>
-</div>
-`).join('');
-list.querySelectorAll('.like-msg-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-const target = messages.find(x => x.id === btn.dataset.likeId);
-if (!target) return;
-target.liked = !target.liked;
-target.likes += target.liked ? 1 : -1;
-saveLS('esahuda_guestbook_v2', messages);
-renderGuestbook();
-});
-});
-if (window.lucide) lucide.createIcons();
-}
-document.getElementById('guestbookForm').addEventListener('submit', async (e) => {
-e.preventDefault();
-const name = document.getElementById('gbName').value.trim();
-const tag = document.getElementById('gbTag').value;
-const msg = document.getElementById('gbMessage').value.trim();
-if (!name || !msg) return;
-const entry = { id: 'm_' + Date.now(), name, tag, msg, likes: 1, liked: true, time: 'Baru saja' };
-messages.unshift(entry);
-saveLS('esahuda_guestbook_v2', messages);
-renderGuestbook();
-document.getElementById('gbMessage').value = '';
-const synced = await sendToGoogleSheets({ type: 'guestbook', name, tag, msg });
-showToast(synced ? 'Pesan masuk ke Google Sheets Esahuda!' : 'Pesan lo berhasil masuk Ruang 20-an!');
-});
-function renderNewsletterStatus() {
-const el = document.getElementById('nlCountText');
-el.textContent = subscribers.length > 0
-? (GOOGLE_SHEETS_WEBAPP_URL ? `Tersimpan ${subscribers.length} email (tersinkron ke Google Sheets).` : `Tersimpan ${subscribers.length} email di browser (pasang URL Apps Script untuk sinkron ke Google Sheets).`)
-: 'Status: Siap menerima subscriber baru';
-}
-document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
-e.preventDefault();
-const email = document.getElementById('nlEmail').value.trim();
-if (!email) return;
-if (!subscribers.includes(email)) {
-subscribers.push(email);
-saveLS('esahuda_subscribers_v2', subscribers);
-}
-document.getElementById('nlEmail').value = '';
-renderNewsletterStatus();
-const synced = await sendToGoogleSheets({ type: 'subscriber', email });
-showToast(synced ? 'Email lo langsung tercatat di Google Sheets Esahuda!' : 'Mantap! Email lo udah terdaftar di Newsletter Esahuda.');
-});
-loadFromGoogleSheets();
-function renderBookmarks() {
-const badge = document.getElementById('savedCountBadge');
-const list = document.getElementById('savedList');
-badge.textContent = `${bookmarks.length} item`;
-if (bookmarks.length === 0) {
-list.innerHTML = '<p class="text-xs text-amber-950/75">Belum ada video atau essay yang lo simpan. Klik ikon bookmark di kartu video biar masuk daftar tonton nanti.</p>';
-return;
-}
-list.innerHTML = bookmarks.map(b => `
-<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/75 text-xs">
-<span class="font-semibold text-slate-900 truncate">${b.title}</span>
-<button type="button" data-rm-bm="${b.id}" class="rm-bm-btn text-red-600 hover:underline font-mono shrink-0">Hapus</button>
-</div>
-`).join('');
-list.querySelectorAll('.rm-bm-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-bookmarks = bookmarks.filter(x => x.id !== btn.dataset.rmBm);
-saveLS('esahuda_bookmarks_v2', bookmarks);
-renderBookmarks();
-renderVideos();
-});
-});
-}
-window.wireBookmarkButtons = function(root) {
-root.querySelectorAll('.bookmark-btn').forEach(btn => {
-const id = btn.dataset.bookmarkId;
-const isSaved = bookmarks.some(b => b.id === id);
-if (isSaved) btn.classList.add('text-emerald-700', 'bg-emerald-50');
-btn.addEventListener('click', (e) => {
-e.stopPropagation();
-const title = btn.dataset.bookmarkTitle;
-if (bookmarks.some(b => b.id === id)) {
-bookmarks = bookmarks.filter(b => b.id !== id);
-showToast('Dihapus dari Arsip Tersimpan');
-} else {
-bookmarks.unshift({ id, title });
-showToast('Disimpan ke Arsip Lo!');
-}
-saveLS('esahuda_bookmarks_v2', bookmarks);
-renderBookmarks();
-renderVideos();
-});
-});
-};
 renderVideos();
 renderEssays();
-renderGuestbook();
-renderNewsletterStatus();
-renderBookmarks();
 updateMusicUI();
 if (window.lucide) lucide.createIcons();
 });

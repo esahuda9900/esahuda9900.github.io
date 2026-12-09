@@ -146,7 +146,7 @@ ink: '#111827',
 </script>
 <style>
 :root {
---grid-color: rgba(5, 150, 105, 0.22);
+--grid-color: rgba(5, 150, 105, 0.16);
 }
 body {
 background-color: #EDF9F4;
@@ -176,15 +176,15 @@ background-image:
 linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
 linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
 background-size: 28px 28px;
-animation: gridDrift 2.6s linear infinite;
+animation: gridDrift 4.2s linear infinite;
 }
 .living-scanline {
 position: absolute;
 left: 0;
 right: 0;
 height: 180px;
-background: linear-gradient(180deg, transparent 0%, rgba(16, 185, 129, 0.22) 50%, transparent 100%);
-animation: scanSweep 4.2s linear infinite;
+background: linear-gradient(180deg, transparent 0%, rgba(16, 185, 129, 0.14) 50%, transparent 100%);
+animation: scanSweep 6.5s linear infinite;
 }
 @keyframes scanSweep {
 0% { transform: translateY(-200px); opacity: 0; }
@@ -292,7 +292,7 @@ position: relative;
 transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 .vintage-note:hover {
-transform: translateY(-4px) rotate(-0.6deg);
+transform: translateY(-3px);
 box-shadow: 0 24px 44px -14px rgba(17, 24, 39, 0.18);
 }
 .pushpin {
@@ -354,23 +354,10 @@ animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 /* Glass Card */
 .editorial-card {
 position: relative;
-background: rgba(255, 255, 255, 0.72);
+background: rgba(255, 255, 255, 0.78);
 backdrop-filter: blur(12px);
 border: 1px solid rgba(5, 150, 105, 0.18);
 transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-}
-.editorial-card::after {
-content: '';
-position: absolute;
-inset: 0;
-border-radius: inherit;
-pointer-events: none;
-opacity: 0;
-transition: opacity 0.25s ease;
-background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.18), transparent 65%);
-}
-.editorial-card:hover::after {
-opacity: 1;
 }
 .editorial-card:hover {
 transform: translateY(-4px);
@@ -389,8 +376,6 @@ box-shadow: 0 20px 38px -15px rgba(5, 150, 105, 0.14);
   <div class="living-scanline"></div>
   <canvas id="bgParticleCanvas" class="absolute inset-0 w-full h-full"></canvas>
 </div>
-<!-- Top-Layer Ghost Comet Mouse Trail & Click Ripple Canvas (z-9999, ALWAYS visible above everything) -->
-<canvas id="cometCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;"></canvas>
 <!-- Reading Progress Bar (visible when reading an essay) -->
 <div id="readingProgressWrap" class="fixed top-0 left-0 right-0 h-1 bg-emerald-100/80 z-[60] hidden">
 <div id="readingProgressBar" class="h-full bg-emerald-600 transition-all duration-100" style="width: 0%"></div>
@@ -929,23 +914,19 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
 <script src="assets/bgm-p1.js" defer></script>
 <script src="assets/bgm-p2.js" defer></script>
 <script src="app.js" defer></script>
-<script id="esahudaMotionV30">
-/* Esahuda Kinetic Motion Engine v3.0 (Inline, Always-On 60fps Background Network + Bold Ghost Comet Mouse Trail + Card Glow + 3D Tilt) */
+<script id="esahudaMotionV31">
+/* Esahuda Living Background Engine v3.1 (Clean Always-On Ambient Constellation Network, Zero Mouse Tracking, Zero 3D Tilt) */
 (function () {
-  function bootMotion() {
+  function bootBackground() {
     const bgCanvas = document.getElementById('bgParticleCanvas');
-    const fgCanvas = document.getElementById('cometCanvas');
-    if (!bgCanvas || !fgCanvas) return;
+    if (!bgCanvas) return;
 
     const bgCtx = bgCanvas.getContext('2d');
-    const fgCtx = fgCanvas.getContext('2d');
-    if (!bgCtx || !fgCtx) return;
+    if (!bgCtx) return;
 
     let w = 0, h = 0, dpr = 1;
-
-    // 1. Living Constellation Network (46 crisp moving nodes + glowing lines)
     const nodes = [];
-    const NODE_COUNT = 46;
+    const NODE_COUNT = 34;
 
     function seedNodes() {
       nodes.length = 0;
@@ -953,11 +934,11 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
         nodes.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 1.35,
-          vy: (Math.random() - 0.5) * 1.35,
-          r: 2.6 + Math.random() * 3.4,
+          vx: (Math.random() - 0.5) * 0.85,
+          vy: (Math.random() - 0.5) * 0.85,
+          r: 2.2 + Math.random() * 2.6,
           phase: Math.random() * Math.PI * 2,
-          isAmber: i % 4 === 0
+          isAmber: i % 5 === 0
         });
       }
     }
@@ -968,128 +949,13 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
       h = window.innerHeight;
       bgCanvas.width = Math.floor(w * dpr);
       bgCanvas.height = Math.floor(h * dpr);
-      fgCanvas.width = Math.floor(w * dpr);
-      fgCanvas.height = Math.floor(h * dpr);
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (nodes.length === 0) seedNodes();
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    // 2. Bold Ghost Comet Mouse Trail + Ghost Echo Orbs + Click Ripples
-    const TRAIL_LEN = 26;
-    const trail = [];
-    const sparks = [];
-    const ripples = [];
-
-    let mouseX = w * 0.5, mouseY = h * 0.35;
-    let smoothX = mouseX, smoothY = mouseY;
-    let prevX = mouseX, prevY = mouseY;
-    let pointerActive = false;
-    let hoveringInteractive = false;
-    let lastMoveTs = 0;
-
-    for (let i = 0; i < TRAIL_LEN; i++) {
-      trail.push({ x: -999, y: -999 });
-    }
-
-    function onPointerMove(x, y, target) {
-      mouseX = x;
-      mouseY = y;
-      if (!pointerActive) {
-        smoothX = x;
-        smoothY = y;
-        prevX = x;
-        prevY = y;
-        for (let i = 0; i < TRAIL_LEN; i++) {
-          trail[i].x = x;
-          trail[i].y = y;
-        }
-      }
-      pointerActive = true;
-      lastMoveTs = performance.now();
-
-      if (target && target.closest) {
-        hoveringInteractive = Boolean(target.closest('a, button, input, summary, [role="button"]'));
-      }
-
-      const speed = Math.hypot(x - prevX, y - prevY);
-      if (speed > 2 && sparks.length < 90) {
-        const count = speed > 14 ? 3 : 1;
-        for (let k = 0; k < count; k++) {
-          sparks.push({
-            x: x + (Math.random() - 0.5) * 10,
-            y: y + (Math.random() - 0.5) * 10,
-            vx: (Math.random() - 0.5) * 1.4 - (x - prevX) * 0.05,
-            vy: (Math.random() - 0.5) * 1.4 - (y - prevY) * 0.05,
-            r: 2.8 + Math.random() * 3.8,
-            life: 1,
-            decay: 0.022 + Math.random() * 0.018,
-            isAmber: Math.random() < 0.28
-          });
-        }
-      }
-      prevX = x;
-      prevY = y;
-    }
-
-    window.addEventListener('pointermove', function (e) {
-      onPointerMove(e.clientX, e.clientY, e.target);
-    }, { passive: true });
-    window.addEventListener('mousemove', function (e) {
-      onPointerMove(e.clientX, e.clientY, e.target);
-    }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-      if (e.touches && e.touches[0]) {
-        onPointerMove(e.touches[0].clientX, e.touches[0].clientY, e.target);
-      }
-    }, { passive: true });
-
-    window.addEventListener('pointerdown', function (e) {
-      ripples.push({ x: e.clientX, y: e.clientY, r: 8, maxR: 82, life: 1 });
-      for (let k = 0; k < 12; k++) {
-        const ang = (Math.PI * 2 * k) / 12 + Math.random() * 0.25;
-        const spd = 2.0 + Math.random() * 2.8;
-        sparks.push({
-          x: e.clientX,
-          y: e.clientY,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          r: 3.0 + Math.random() * 2.6,
-          life: 1,
-          decay: 0.026,
-          isAmber: k % 3 === 0
-        });
-      }
-    }, { passive: true });
-
-    window.addEventListener('mouseleave', function () {
-      pointerActive = false;
-    });
-
-    // 3. Card Surface Spotlight (--mx, --my) + Tactile 3D Tilt
-    document.querySelectorAll('.editorial-card').forEach(function (card) {
-      card.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'touch') return;
-        const rect = card.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-        card.style.setProperty('--mx', px + 'px');
-        card.style.setProperty('--my', py + 'px');
-        const relX = px / rect.width - 0.5;
-        const relY = py / rect.height - 0.5;
-        const rotY = (relX * 6).toFixed(2);
-        const rotX = (-relY * 6).toFixed(2);
-        card.style.transform = 'perspective(900px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-5px)';
-      }, { passive: true });
-      card.addEventListener('pointerleave', function () {
-        card.style.transform = '';
-      });
-    });
-
     function tick(now) {
-      // --- LAYER A: Living Background Constellation ---
       bgCtx.clearRect(0, 0, w, h);
 
       for (let i = 0; i < nodes.length; i++) {
@@ -1101,34 +967,23 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
         if (n.y < -14) n.y = h + 14;
         if (n.y > h + 14) n.y = -14;
 
-        if (pointerActive) {
-          const dx = n.x - smoothX;
-          const dy = n.y - smoothY;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 1 && dist < 190) {
-            const push = (1 - dist / 190) * 2.4;
-            n.x += (dx / dist) * push;
-            n.y += (dy / dist) * push;
-          }
-        }
-
-        const pulse = 0.5 + 0.5 * Math.sin(now * 0.004 + n.phase);
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.0032 + n.phase);
         bgCtx.beginPath();
         bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         bgCtx.fillStyle = n.isAmber
-          ? 'rgba(245, 158, 11, ' + (0.42 + pulse * 0.42).toFixed(3) + ')'
-          : 'rgba(5, 150, 105, ' + (0.42 + pulse * 0.45).toFixed(3) + ')';
+          ? 'rgba(245, 158, 11, ' + (0.32 + pulse * 0.34).toFixed(3) + ')'
+          : 'rgba(5, 150, 105, ' + (0.34 + pulse * 0.36).toFixed(3) + ')';
         bgCtx.fill();
       }
 
-      bgCtx.lineWidth = 1.25;
+      bgCtx.lineWidth = 1.1;
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;
           const dy = nodes[i].y - nodes[j].y;
           const d = Math.hypot(dx, dy);
-          if (d < 175) {
-            const a = (1 - d / 175) * 0.34;
+          if (d < 165) {
+            const a = (1 - d / 165) * 0.26;
             bgCtx.strokeStyle = 'rgba(5, 150, 105, ' + a.toFixed(3) + ')';
             bgCtx.beginPath();
             bgCtx.moveTo(nodes[i].x, nodes[i].y);
@@ -1138,109 +993,6 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
         }
       }
 
-      // --- LAYER B: Unmistakable Top-Layer Ghost Comet Mouse Trail ---
-      fgCtx.clearRect(0, 0, w, h);
-
-      // Click ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += (rp.maxR - rp.r) * 0.15;
-        rp.life -= 0.036;
-        if (rp.life <= 0) {
-          ripples.splice(i, 1);
-          continue;
-        }
-        fgCtx.beginPath();
-        fgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        fgCtx.lineWidth = 2.8 * rp.life;
-        fgCtx.strokeStyle = 'rgba(5, 150, 105, ' + (rp.life * 0.8).toFixed(3) + ')';
-        fgCtx.stroke();
-      }
-
-      // Trailing comet ghost sparks
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.95;
-        s.vy *= 0.95;
-        s.life -= s.decay;
-        if (s.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        fgCtx.beginPath();
-        fgCtx.arc(s.x, s.y, Math.max(0.8, s.r * s.life), 0, Math.PI * 2);
-        fgCtx.fillStyle = s.isAmber
-          ? 'rgba(245, 158, 11, ' + (s.life * 0.85).toFixed(3) + ')'
-          : 'rgba(16, 185, 129, ' + (s.life * 0.88).toFixed(3) + ')';
-        fgCtx.fill();
-      }
-
-      if (pointerActive) {
-        smoothX += (mouseX - smoothX) * 0.36;
-        smoothY += (mouseY - smoothY) * 0.36;
-
-        trail[0].x = smoothX;
-        trail[0].y = smoothY;
-        for (let i = 1; i < TRAIL_LEN; i++) {
-          trail[i].x += (trail[i - 1].x - trail[i].x) * 0.36;
-          trail[i].y += (trail[i - 1].y - trail[i].y) * 0.36;
-        }
-
-        // Vivid cursor spotlight halo
-        const halo = fgCtx.createRadialGradient(smoothX, smoothY, 3, smoothX, smoothY, 130);
-        halo.addColorStop(0, 'rgba(16, 185, 129, 0.30)');
-        halo.addColorStop(0.5, 'rgba(52, 211, 153, 0.14)');
-        halo.addColorStop(1, 'rgba(16, 185, 129, 0)');
-        fgCtx.fillStyle = halo;
-        fgCtx.beginPath();
-        fgCtx.arc(smoothX, smoothY, 130, 0, Math.PI * 2);
-        fgCtx.fill();
-
-        // Outer wide luminous comet shadow tail
-        for (let i = 1; i < TRAIL_LEN; i++) {
-          const p0 = trail[i - 1];
-          const p1 = trail[i];
-          const ratio = 1 - i / TRAIL_LEN;
-          fgCtx.beginPath();
-          fgCtx.moveTo(p0.x, p0.y);
-          fgCtx.lineTo(p1.x, p1.y);
-          fgCtx.lineCap = 'round';
-          fgCtx.lineWidth = Math.max(2.5, ratio * 26);
-          fgCtx.strokeStyle = 'rgba(52, 211, 153, ' + (ratio * ratio * 0.42).toFixed(3) + ')';
-          fgCtx.stroke();
-        }
-
-        // Inner crisp emerald comet tail core
-        for (let i = 1; i < TRAIL_LEN; i++) {
-          const p0 = trail[i - 1];
-          const p1 = trail[i];
-          const ratio = 1 - i / TRAIL_LEN;
-          fgCtx.beginPath();
-          fgCtx.moveTo(p0.x, p0.y);
-          fgCtx.lineTo(p1.x, p1.y);
-          fgCtx.lineCap = 'round';
-          fgCtx.lineWidth = Math.max(1.6, ratio * 10);
-          fgCtx.strokeStyle = 'rgba(4, 120, 87, ' + (ratio * 0.92).toFixed(3) + ')';
-          fgCtx.stroke();
-        }
-
-        // Tracking halo ring (expands on buttons/links)
-        const ringR = hoveringInteractive ? 22 : 13;
-        fgCtx.beginPath();
-        fgCtx.arc(smoothX, smoothY, ringR, 0, Math.PI * 2);
-        fgCtx.lineWidth = hoveringInteractive ? 2.4 : 1.8;
-        fgCtx.strokeStyle = hoveringInteractive ? 'rgba(245, 158, 11, 0.9)' : 'rgba(4, 120, 87, 0.85)';
-        fgCtx.stroke();
-
-        // Crisp core dot
-        fgCtx.beginPath();
-        fgCtx.arc(smoothX, smoothY, 5, 0, Math.PI * 2);
-        fgCtx.fillStyle = '#047857';
-        fgCtx.fill();
-      }
-
       requestAnimationFrame(tick);
     }
 
@@ -1248,12 +1000,11 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootMotion);
+    document.addEventListener('DOMContentLoaded', bootBackground);
   } else {
-    bootMotion();
+    bootBackground();
   }
 })();
-
 </script>
 </body>
 </html>

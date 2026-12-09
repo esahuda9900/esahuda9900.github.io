@@ -1,6 +1,6 @@
-# Esahuda — Esahuda Rizqi Nugraha
+# Esahuda | Esahuda Rizqi Nugraha
 
-Halaman resmi **Esahuda (Esahuda Rizqi Nugraha)** — kreator video essay psikologi dan dinamika pekerja muda Indonesia, sekaligus praktisi Technical Warranty di industri alat berat.
+Halaman resmi **Esahuda (Esahuda Rizqi Nugraha)**, kreator video essay psikologi dan realita pekerja muda di Indonesia, sekaligus Technical Warranty Administrator di industri alat berat.
 
 🌐 **Personal Hub:** https://esahuda9900.github.io/
 

@@ -124,27 +124,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script>
-tailwind.config = {
-theme: {
-extend: {
-fontFamily: {
-sans: ['Inter', 'system-ui', 'sans-serif'],
-serif: ['Instrument Serif', 'Georgia', 'serif'],
-mono: ['JetBrains Mono', 'monospace'],
-},
-colors: {
-emeraldBrand: '#059669',
-mintStabilo: '#A7F3D0',
-vintagePaper: '#F3E8C8',
-ink: '#111827',
-}
-}
-}
-};
-</script>
+<link rel="stylesheet" href="assets/tailwind.min.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 <style>
 :root {
 --grid-color: rgba(5, 150, 105, 0.16);
@@ -407,6 +388,7 @@ E<span class="text-emerald-200">.</span>
 <a href="#videos" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Video</a>
 <a href="#essays" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Essay</a>
 <a href="#karier" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Karier</a>
+<a href="#systems" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Sistem</a>
 <a href="#platform" data-nav="home" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">Platform</a>
 </nav>
 <!-- Right Actions -->
@@ -717,6 +699,120 @@ Banyak anak 20-an bukan kurang pinter atau kurang kerja keras. Sering kali kepal
 </div>
 </div>
 </section>
+<!-- FEATURED SYSTEMS & PROCESS ENGINEERING MINI CASE STUDIES -->
+<section id="systems" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 reveal" data-section-role="pro">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<div class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2">[ FEATURED SYSTEMS // PROOF OF WORK ]</div>
+<h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+Sistem Internal &amp; <span class="font-serif italic font-normal text-emerald-700">Simulasi Interaktif</span>
+</h2>
+<p class="text-slate-600 mt-1.5 text-sm sm:text-base max-w-3xl">Dua proyek web internal yang lagi gua bangun untuk mempercepat proses warranty alat berat dan jadwal preventive maintenance. Simulasi di bawah memakai data ilustratif (dummy) biar kerahasiaan data kantor tetap aman.</p>
+</div>
+<span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 self-start md:self-auto">HTML + Supabase + Excel Automation</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Case Study 1: Warranty Monitoring System -->
+<div class="editorial-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<span class="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">01 // WARRANTY MONITORING SYSTEM</span>
+<span class="font-mono text-[11px] text-slate-500">Illustrative Demo</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">Multi-Brand Claims &amp; Recovery Tracker</h3>
+<p class="text-sm text-slate-600 leading-relaxed mb-5">Aplikasi web full-stack (HTML + Supabase, deploy di Netlify) untuk memantau status klaim cabang, mengidentifikasi bottleneck dokumen (arrival, PDI, claim submission), dan menjaga rasio recovery terhadap COGS tetap transparan.</p>
+<!-- Interactive Brand Filter -->
+<div class="flex flex-wrap items-center gap-2 mb-4">
+<span class="font-mono text-[11px] text-slate-400 uppercase mr-1">Filter Brand:</span>
+<button type="button" data-wbrand="all" class="wbrand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-colors">Semua</button>
+<button type="button" data-wbrand="sdlg" class="wbrand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-emerald-400 transition-colors">SDLG</button>
+<button type="button" data-wbrand="kalmar" class="wbrand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-emerald-400 transition-colors">Kalmar</button>
+<button type="button" data-wbrand="manitou" class="wbrand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-emerald-400 transition-colors">Manitou</button>
+</div>
+<!-- Live Simulated Dashboard Box -->
+<div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 border border-slate-800">
+<div class="grid grid-cols-3 gap-3 mb-4">
+<div class="rounded-xl bg-slate-800/80 p-3">
+<div class="font-mono text-[10px] text-slate-400 uppercase">Active Claims</div>
+<div id="wmClaimsVal" class="text-xl sm:text-2xl font-black text-white mt-0.5">42</div>
+</div>
+<div class="rounded-xl bg-slate-800/80 p-3">
+<div class="font-mono text-[10px] text-slate-400 uppercase">SLA On-Time</div>
+<div id="wmSlaVal" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">94%</div>
+</div>
+<div class="rounded-xl bg-slate-800/80 p-3">
+<div class="font-mono text-[10px] text-slate-400 uppercase">Recovery Rate</div>
+<div id="wmRecVal" class="text-xl sm:text-2xl font-black text-amber-300 mt-0.5">91.5%</div>
+</div>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between text-slate-300 font-mono">
+<span id="wmStageLabel">Pipeline: Arrival -> PDI -> Claim -> COGS Recon</span>
+<span id="wmStatusPill" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Synced</span>
+</div>
+<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+<div id="wmProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-300 transition-all duration-300" style="width: 91.5%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-200/80 flex flex-wrap gap-2 text-xs font-semibold">
+<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">Branch-Level Visibility</span>
+<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Zero Revenue Leakage</span>
+<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Dynamics AX Ready</span>
+</div>
+</div>
+
+<!-- Case Study 2: Unit Free Service Predictor -->
+<div class="editorial-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<span class="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-700 text-white">02 // UNIT FREE SERVICE PREDICTOR</span>
+<span class="font-mono text-[11px] text-slate-500">Interactive Simulator</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">End-to-End Unit PM &amp; SLA Predictor</h3>
+<p class="text-sm text-slate-600 leading-relaxed mb-5">Tools monitoring populasi unit untuk memprediksi jadwal Free Service berikutnya berdasarkan Hour Meter (HM) operasional, membantu tim cabang menjadwalkan servis sebelum batas garansi terlewat.</p>
+<!-- Interactive Unit Selector + HM Slider -->
+<div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4 sm:p-5 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<label for="pmUnitSelect" class="font-mono text-[11px] font-bold uppercase text-emerald-900">Pilih Contoh Unit:</label>
+<select id="pmUnitSelect" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-slate-800">
+<option value="250">Excavator CLG922E (Interval 250/500/1000 HM)</option>
+<option value="500">Kalmar Reachstacker (Interval 500/1000 HM)</option>
+<option value="250">Manitou Telehandler (Interval 250/500/1000 HM)</option>
+</select>
+</div>
+<div>
+<div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+<span>Simulasi Hour Meter (HM) Saat Ini:</span>
+<span id="pmHmReadout" class="font-mono text-emerald-700 bg-white px-2.5 py-0.5 rounded border border-emerald-200">465 HM</span>
+</div>
+<input id="pmHmSlider" type="range" min="0" max="1050" step="5" value="465" aria-label="Simulasi Hour Meter Unit" class="w-full" />
+</div>
+<div class="grid grid-cols-3 gap-2.5 pt-1">
+<div class="rounded-xl bg-white p-3 border border-emerald-100">
+<div class="font-mono text-[10px] text-slate-400 uppercase">Next Service</div>
+<div id="pmNextTarget" class="text-base sm:text-lg font-black text-slate-900 mt-0.5">500 HM</div>
+</div>
+<div class="rounded-xl bg-white p-3 border border-emerald-100">
+<div class="font-mono text-[10px] text-slate-400 uppercase">Sisa Jam</div>
+<div id="pmRemainVal" class="text-base sm:text-lg font-black text-emerald-700 mt-0.5">35 HM</div>
+</div>
+<div class="rounded-xl bg-white p-3 border border-emerald-100">
+<div class="font-mono text-[10px] text-slate-400 uppercase">SLA Status</div>
+<div id="pmStatusBadge" class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900">Due Soon</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-200/80 flex flex-wrap gap-2 text-xs font-semibold">
+<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">Proactive PM Alert</span>
+<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Warranty Compliance</span>
+<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Automated Reporting</span>
+</div>
+</div>
+</div>
+</section>
 <!-- ALL OFFICIAL PLATFORMS SECTION -->
 <section id="platform" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 pb-16 reveal">
 <div class="editorial-card rounded-3xl p-7 sm:p-10 bg-gradient-to-br from-white via-white to-emerald-50/70">
@@ -924,7 +1020,7 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
 <script src="assets/bgm-p1.js" defer></script>
 <script src="assets/bgm-p2.js" defer></script>
 <script src="app.js" defer></script>
-<script id="esahudaMotionV31">
+<script id="esahudaMotionV40">
 /* Esahuda Living Background Engine v3.1 (Clean Always-On Ambient Constellation Network, Zero Mouse Tracking, Zero 3D Tilt) */
 (function () {
   function bootBackground() {
@@ -1009,10 +1105,96 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
     requestAnimationFrame(tick);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootBackground);
-  } else {
+  function bootSystemWidgets() {
+    // Widget 1: Warranty Monitoring Brand Filter
+    const brandData = {
+      all: { claims: '42', sla: '94%', rec: '91.5%', pct: 91.5, stage: 'Pipeline: Arrival -> PDI -> Claim -> COGS Recon', pill: 'All Brands Synced' },
+      sdlg: { claims: '19', sla: '96%', rec: '93.2%', pct: 93.2, stage: 'SDLG Focus: Wheel Loader & Excavator Claims', pill: 'SDLG On-Track' },
+      kalmar: { claims: '14', sla: '93%', rec: '90.8%', pct: 90.8, stage: 'Kalmar Focus: Port Equipment & Reachstacker', pill: 'Kalmar Active' },
+      manitou: { claims: '9', sla: '92%', rec: '89.4%', pct: 89.4, stage: 'Manitou Focus: Telehandler & Access Units', pill: 'Manitou Active' }
+    };
+    const wBtns = document.querySelectorAll('.wbrand-btn');
+    const wmClaims = document.getElementById('wmClaimsVal');
+    const wmSla = document.getElementById('wmSlaVal');
+    const wmRec = document.getElementById('wmRecVal');
+    const wmStage = document.getElementById('wmStageLabel');
+    const wmPill = document.getElementById('wmStatusPill');
+    const wmBar = document.getElementById('wmProgressBar');
+
+    wBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-wbrand') || 'all';
+        const d = brandData[key] || brandData.all;
+        wBtns.forEach(function (b) {
+          b.className = 'wbrand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-emerald-400 transition-colors';
+        });
+        btn.className = 'wbrand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-colors';
+        if (wmClaims) wmClaims.textContent = d.claims;
+        if (wmSla) wmSla.textContent = d.sla;
+        if (wmRec) wmRec.textContent = d.rec;
+        if (wmStage) wmStage.textContent = d.stage;
+        if (wmPill) wmPill.textContent = d.pill;
+        if (wmBar) wmBar.style.width = d.pct + '%';
+      });
+    });
+
+    // Widget 2: Unit Free Service Predictor Simulator
+    const slider = document.getElementById('pmHmSlider');
+    const select = document.getElementById('pmUnitSelect');
+    const hmOut = document.getElementById('pmHmReadout');
+    const nextOut = document.getElementById('pmNextTarget');
+    const remOut = document.getElementById('pmRemainVal');
+    const badgeOut = document.getElementById('pmStatusBadge');
+
+    function updatePm() {
+      if (!slider || !select) return;
+      const hm = parseInt(slider.value, 10) || 0;
+      const firstStep = parseInt(select.value, 10) || 250;
+      const milestones = firstStep === 500 ? [500, 1000] : [250, 500, 1000];
+      let nextM = milestones.find(function (m) { return hm < m; });
+      if (hmOut) hmOut.textContent = hm + ' HM';
+      if (!nextM) {
+        if (nextOut) nextOut.textContent = 'Regular PM';
+        if (remOut) remOut.textContent = 'Done';
+        if (badgeOut) {
+          badgeOut.textContent = 'FS Complete';
+          badgeOut.className = 'inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700';
+        }
+        return;
+      }
+      const rem = nextM - hm;
+      if (nextOut) nextOut.textContent = nextM + ' HM';
+      if (remOut) remOut.textContent = rem + ' HM';
+      if (badgeOut) {
+        if (rem <= 20) {
+          badgeOut.textContent = 'Urgent';
+          badgeOut.className = 'inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-100 text-red-800';
+        } else if (rem <= 60) {
+          badgeOut.textContent = 'Due Soon';
+          badgeOut.className = 'inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900';
+        } else {
+          badgeOut.textContent = 'On Track';
+          badgeOut.className = 'inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800';
+        }
+      }
+    }
+
+    if (slider && select) {
+      slider.addEventListener('input', updatePm);
+      select.addEventListener('change', updatePm);
+      updatePm();
+    }
+  }
+
+  function bootAll() {
     bootBackground();
+    bootSystemWidgets();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAll);
+  } else {
+    bootAll();
   }
 })();
 </script>

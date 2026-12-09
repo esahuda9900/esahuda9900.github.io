@@ -6,7 +6,7 @@ Halaman resmi **Esahuda (Esahuda Rizqi Nugraha)** — kreator video essay psikol
 
 ### Platform Resmi
 - **Instagram:** [@esahudarn](https://www.instagram.com/esahudarn/)
-- **TikTok:** [@why.mannn](https://www.tiktok.com/@why.mannn)
+- **TikTok:** [@esahudarn](https://www.tiktok.com/@esahudarn)
 - **YouTube:** [@esahudanugraha7038](https://www.youtube.com/@esahudanugraha7038)
 - **Facebook:** [@esahudarn](https://www.facebook.com/esahudarn/)
 - **Publikasi Tugas Akhir (PNJ):** [Repository Politeknik Negeri Jakarta](https://repository.pnj.ac.id/id/eprint/18375/)

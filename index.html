@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="nAZk98QudrXm1ImDej2Jlw4JQvre8ku0gxfJOchrEtk" />
   <title>Esahuda (Esahuda Rizqi Nugraha) — Video Essay, Psikologi &amp; Personal Hub</title>
-  <meta name="description" content="Halaman resmi Esahuda (Esahuda Rizqi Nugraha) — kreator video essay psikologi dan dinamika kerja anak muda, serta praktisi Technical Warranty alat berat lulusan Politeknik Negeri Jakarta.">
-  <meta name="keywords" content="Esahuda, Esahuda Rizqi Nugraha, esahudarn, video essay psikologi Indonesia, kreator konten edukasi, Technical Warranty Administrator, Teknik Mesin PNJ">
+  <meta name="description" content="Halaman resmi Esahuda (Esahuda Rizqi Nugraha) — kreator video essay psikologi harian, realita pekerja usia 20-an, quote cards, dan praktisi Technical Warranty alat berat di Indonesia.">
+  <meta name="keywords" content="Esahuda, Esahuda Rizqi Nugraha, esahudarn, video essay psikologi Indonesia, burnout pekerja 20-an, self-reward FOMO, kerja cerdas AI, Teknik Mesin PNJ">
   <meta name="author" content="Esahuda Rizqi Nugraha">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://esahuda9900.github.io/">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Esahuda">
   <meta property="og:url" content="https://esahuda9900.github.io/">
   <meta property="og:title" content="Esahuda (Esahuda Rizqi Nugraha) — Video Essay, Psikologi &amp; Personal Hub">
-  <meta property="og:description" content="Kreator video essay psikologi &amp; dinamika pekerja muda di bawah brand Esahuda (@esahudarn), serta praktisi teknis alat berat di Indonesia.">
+  <meta property="og:description" content="Membedah psikologi harian, realita dunia kerja, dan quarter-life usia 20-an secara jujur—tanpa motivasi kosong. Hub resmi Esahuda (@esahudarn).">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -87,14 +87,15 @@
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
     :root {
       --bg-paper: #F6FAF7;
-      --grid-line: rgba(16, 185, 129, 0.11);
+      --grid-line: rgba(16, 185, 129, 0.145);
       --ink: #0F172A;
       --accent: #059669;
-      --stabilo: #BBF7D0;
+      --stabilo: #A7F3D0;
+      --vintage-paper: #F3E8C8;
     }
 
     body {
@@ -108,17 +109,35 @@
       overflow-x: hidden;
     }
 
+    .font-editorial-serif {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
     .stabilo {
-      background: linear-gradient(180deg, transparent 52%, var(--stabilo) 52%);
-      padding: 0 3px;
+      background: linear-gradient(180deg, transparent 48%, var(--stabilo) 48%);
+      padding: 0 4px;
       border-radius: 2px;
     }
 
     .card-surface {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid #E2E8F0;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .vintage-note {
+      background: var(--vintage-paper);
+      border: 1px solid #E5D4A1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      position: relative;
+    }
+
+    .pushpin {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #FCA5A5 0%, #DC2626 55%, #7F1D1D 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28);
     }
 
     .section-hidden {
@@ -129,17 +148,17 @@
 <body id="top" class="min-h-screen antialiased selection:bg-emerald-200 selection:text-slate-900">
 
   <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="#top" class="flex items-center gap-2.5 text-slate-900 focus:outline-none">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-sm font-extrabold text-emerald-300 shadow-sm">E.</span>
-        <span class="text-base font-bold tracking-tight">esahuda<span class="text-emerald-600">.</span></span>
+      <a href="#top" class="flex items-center gap-2.5 focus:outline-none">
+        <span class="rounded bg-emerald-600 px-2.5 py-1 text-xs font-black tracking-wider text-white shadow-sm">ESAHUDA.</span>
+        <span class="hidden font-mono text-[11px] text-slate-500 sm:inline">[ PERSONAL HUB // 2026 ]</span>
       </a>
 
       <nav aria-label="Navigasi utama" class="hidden items-center gap-6 text-sm font-medium text-slate-600 sm:flex">
         <a href="#tentang" class="transition-colors hover:text-slate-950">Tentang</a>
+        <a href="#essay" class="transition-colors hover:text-slate-950">Essay</a>
         <a href="#platform" class="transition-colors hover:text-slate-950">Platform</a>
-        <a href="#topik" class="transition-colors hover:text-slate-950">Topik</a>
         <a href="#latar-belakang" class="transition-colors hover:text-slate-950">Karier</a>
       </nav>
 
@@ -164,32 +183,34 @@
         <div class="space-y-4">
           <div class="inline-flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900">
-              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
               Bekasi &amp; Jakarta, Indonesia
             </span>
-            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">@esahudarn</span>
+            <span class="rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-600">@esahudarn</span>
           </div>
 
           <div>
-            <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-              Esahuda
+            <h1 class="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+              Esahuda <span class="font-editorial-serif font-normal italic text-emerald-700">— Realita 20-an.</span>
             </h1>
-            <p class="mt-1 text-base font-medium text-slate-500 sm:text-lg">
+            <p class="mt-1 text-sm font-semibold text-slate-500 sm:text-base">
               Esahuda Rizqi Nugraha
             </p>
           </div>
 
           <p class="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
-            Kreator <span class="stabilo font-semibold text-slate-900">video essay psikologi &amp; realita pekerja muda</span> serta praktisi <span class="font-semibold text-slate-900">Technical Warranty</span> di industri alat berat. Membangun konten edukatif reflektif, quote cards, dan eksperimen motion graphics berbasis kode.
+            Membedah <span class="stabilo font-semibold text-slate-900">psikologi harian, realita dunia kerja, dan quarter-life usia 20-an</span> secara jujur—tanpa motivasi kosong dan tanpa sok menggurui. Di luar konten, gua bekerja sebagai <span class="font-semibold text-slate-900">Technical Warranty Administrator</span> di industri alat berat sambil membangun sistem kerja cerdas pakai otomasi dan AI.
           </p>
         </div>
 
-        <!-- Editorial Monogram Badge -->
-        <div class="hidden shrink-0 sm:block" aria-hidden="true">
-          <div class="flex h-24 w-24 flex-col items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 text-white shadow-md">
-            <span class="text-3xl font-extrabold tracking-tight text-emerald-300">ER</span>
-            <span class="mt-0.5 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Esahuda</span>
-          </div>
+        <!-- Pinned Vintage Paper Signature Note -->
+        <div class="vintage-note shrink-0 rounded-xl p-4 sm:w-56">
+          <div class="pushpin mx-auto -mt-6 mb-2"></div>
+          <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600">[ PELAJARAN HARI INI ]</p>
+          <p class="mt-1.5 text-xs font-semibold leading-snug text-slate-900">
+            &ldquo;Di umur 20-an, bertumbuh itu penting—tapi nggak ada gunanya naik level cepat kalau mesinnya rusak di tengah jalan.&rdquo;
+          </p>
+          <p class="mt-2 font-mono text-[10px] text-slate-600">@esahudarn</p>
         </div>
       </div>
 
@@ -208,11 +229,65 @@
       </div>
     </section>
 
+    <!-- Featured Essay Articles Section (SEO Pillar Pages) -->
+    <section id="essay" data-role="creator" class="space-y-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">[ ESSAY SERIES // ARSIP TULISAN ]</span>
+          <h2 class="mt-0.5 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Essay Pilihan by Esahuda</h2>
+          <p class="text-xs text-slate-500 sm:text-sm">Versi tulisan mendalam dari topik psikologi, keuangan harian, dan sistem kerja anak muda.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori essay">
+          <button type="button" data-topic="all" class="topic-pill rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition">Semua</button>
+          <button type="button" data-topic="psikologi" class="topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Psikologi</button>
+          <button type="button" data-topic="keuangan" class="topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Uang &amp; FOMO</button>
+          <button type="button" data-topic="sistem" class="topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Sistem &amp; AI</button>
+        </div>
+      </div>
+
+      <div id="essayGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <!-- Rendered dynamically with static crawlable links -->
+        <article class="card-surface flex flex-col justify-between rounded-xl p-5" data-cat="psikologi">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase text-emerald-700">[ ESSAY 01 // PSIKOLOGI ]</span>
+            <h3 class="mt-2 text-base font-extrabold leading-snug text-slate-900">
+              <a href="essay/burnout-pekerja-20an.html" class="hover:text-emerald-700">Tidur 8 Jam Tapi Tetap Capek? Membedah Burnout Pekerja Usia 20-an</a>
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">Kenapa libur akhir pekan nggak pernah cukup nyembuhin lelah mental kalau otak lo nggak pernah benar-benar pulang kerja.</p>
+          </div>
+          <a href="essay/burnout-pekerja-20an.html" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-900">Baca Essay &rarr;</a>
+        </article>
+
+        <article class="card-surface flex flex-col justify-between rounded-xl p-5" data-cat="keuangan">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase text-emerald-700">[ ESSAY 02 // BEHAVIORAL ECON ]</span>
+            <h3 class="mt-2 text-base font-extrabold leading-snug text-slate-900">
+              <a href="essay/self-reward-dan-fomo.html" class="hover:text-emerald-700">Jebakan Self-Reward &amp; FOMO: Kenapa Gaji 20-an Selalu Habis Tanpa Sadar</a>
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">Membongkar Licensing Effect dan Pain of Paying di balik kebiasaan checkout impulsif setiap kali capek kerja.</p>
+          </div>
+          <a href="essay/self-reward-dan-fomo.html" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-900">Baca Essay &rarr;</a>
+        </article>
+
+        <article class="card-surface flex flex-col justify-between rounded-xl p-5" data-cat="sistem">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase text-emerald-700">[ ESSAY 03 // SISTEM &amp; AI ]</span>
+            <h3 class="mt-2 text-base font-extrabold leading-snug text-slate-900">
+              <a href="essay/kerja-cerdas-sistem-dan-ai.html" class="hover:text-emerald-700">Kerja Keras Aja Nggak Cukup: Cara Bertahan Waras Pakai Sistem &amp; AI</a>
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">Gimana pekerja 20-an bisa menang tanpa harus lembur tiap hari—mulai dari otomasi kerjaan berulang sampai bangun side project.</p>
+          </div>
+          <a href="essay/kerja-cerdas-sistem-dan-ai.html" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-900">Baca Essay &rarr;</a>
+        </article>
+      </div>
+    </section>
+
     <!-- Official Channels Section (rel="me" for entity verification) -->
     <section id="platform" class="space-y-4">
       <div class="flex items-baseline justify-between">
-        <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Platform Resmi</h2>
-        <span class="text-xs font-medium text-slate-500">Akun terverifikasi milik Esahuda</span>
+        <h2 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Platform Resmi</h2>
+        <span class="text-xs font-medium text-slate-500">Semua akun terverifikasi milik Esahuda</span>
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -295,32 +370,11 @@
       </div>
     </section>
 
-    <!-- Creator Section: Video Essays & Themes -->
-    <section id="topik" data-role="creator" class="space-y-4">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Tema Video Essay &amp; Tulisan</h2>
-          <p class="text-xs text-slate-500 sm:text-sm">Eksplorasi psikologi, behavioral economics, dan realita pekerja usia 20-an.</p>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori topik">
-          <button type="button" data-topic="all" class="topic-pill rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition">Semua</button>
-          <button type="button" data-topic="psikologi" class="topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Psikologi</button>
-          <button type="button" data-topic="kerja" class="topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Dunia Kerja</button>
-          <button type="button" data-topic="kebiasaan" class="topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">Kebiasaan</button>
-        </div>
-      </div>
-
-      <div id="essayGrid" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
     <!-- Professional & Technical Background -->
     <section id="latar-belakang" data-role="professional" class="card-surface rounded-2xl p-6 sm:p-8">
       <div class="space-y-6">
         <div>
-          <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Latar Belakang Profesional &amp; Pendidikan</h2>
+          <h2 class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Latar Belakang Profesional &amp; Pendidikan</h2>
           <p class="mt-1 text-xs text-slate-500 sm:text-sm">Pengalaman di industri alat berat, otomasi data, serta publikasi akademik Teknik Mesin.</p>
         </div>
 
@@ -393,90 +447,33 @@
 
   <script>
     (function () {
-      const essays = [
-        {
-          id: 'burnout',
-          category: 'kerja',
-          tag: 'Dunia Kerja',
-          title: 'Burnout & Realita Kerja Anak Muda',
-          desc: 'Membongkar kenapa lelah mental saat kerja bukan sekadar kurang istirahat, tapi soal ritme dan batas diri.'
-        },
-        {
-          id: 'herd-paradox',
-          category: 'psikologi',
-          tag: 'Psikologi',
-          title: 'Herd Mentality & Paradox of Choice',
-          desc: 'Kenapa terlalu banyak pilihan dan tekanan ikut-ikutan justru bikin kita makin susah mengambil keputusan.'
-        },
-        {
-          id: 'bedtime-spotlight',
-          category: 'kebiasaan',
-          tag: 'Kebiasaan',
-          title: 'Bedtime Procrastination & Spotlight Effect',
-          desc: 'Fenomena menunda tidur demi waktu sendiri, dan ilusi bahwa semua orang terus memperhatikan kesalahan kita.'
-        },
-        {
-          id: 'toxic-helplessness',
-          category: 'psikologi',
-          tag: 'Psikologi',
-          title: 'Toxic Positivity & Learned Helplessness',
-          desc: 'Saat kalimat penyemangat malah menutup validasi emosi, dan bagaimana pola menyerah terbentuk perlahan.'
-        },
-        {
-          id: 'self-reward-fomo',
-          category: 'kebiasaan',
-          tag: 'Kebiasaan',
-          title: 'Self-Reward, Pain of Paying & FOMO',
-          desc: 'Sisi psikologi ekonomi di balik kebiasaan belanja impulsif, licensing effect, dan rasa takut ketinggalan.'
-        },
-        {
-          id: 'job-hugging',
-          category: 'kerja',
-          tag: 'Dunia Kerja',
-          title: 'Job Hugging & Dinamika Karier 20-an',
-          desc: 'Realita bertahan di pekerjaan saat pasar kerja ketat sambil tetap membangun skill dan nilai diri.'
-        }
-      ];
-
-      const essayGrid = document.getElementById('essayGrid');
       const topicButtons = document.querySelectorAll('.topic-pill');
+      const essayCards = document.querySelectorAll('#essayGrid article');
       const modeButtons = document.querySelectorAll('.mode-tab');
       const creatorSection = document.querySelector('[data-role="creator"]');
       const proSection = document.querySelector('[data-role="professional"]');
       const copyBtn = document.getElementById('copyProfileBtn');
       const toast = document.getElementById('toast');
-
-      let activeTopic = 'all';
       let toastTimer = null;
-
-      function renderEssays() {
-        const filtered = activeTopic === 'all'
-          ? essays
-          : essays.filter(function (item) { return item.category === activeTopic; });
-
-        essayGrid.innerHTML = filtered.map(function (item) {
-          return (
-            '<article class="card-surface flex flex-col justify-between rounded-xl p-4">' +
-              '<div>' +
-                '<span class="inline-block rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">' + item.tag + '</span>' +
-                '<h3 class="mt-2.5 text-sm font-bold leading-snug text-slate-900">' + item.title + '</h3>' +
-                '<p class="mt-1.5 text-xs leading-relaxed text-slate-600">' + item.desc + '</p>' +
-              '</div>' +
-            '</article>'
-          );
-        }).join('');
-      }
 
       topicButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activeTopic = btn.getAttribute('data-topic');
+          const selected = btn.getAttribute('data-topic');
           topicButtons.forEach(function (b) {
-            const isSelected = b === btn;
-            b.className = isSelected
+            const active = b === btn;
+            b.className = active
               ? 'topic-pill rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white transition'
               : 'topic-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50';
           });
-          renderEssays();
+
+          essayCards.forEach(function (card) {
+            const cat = card.getAttribute('data-cat');
+            if (selected === 'all' || cat === selected) {
+              card.classList.remove('section-hidden');
+            } else {
+              card.classList.add('section-hidden');
+            }
+          });
         });
       });
 
@@ -544,8 +541,6 @@
         }
         document.body.removeChild(ta);
       }
-
-      renderEssays();
     })();
   </script>
 </body>

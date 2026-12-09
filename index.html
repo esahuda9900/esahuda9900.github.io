@@ -146,58 +146,95 @@ ink: '#111827',
 </script>
 <style>
 :root {
---grid-color: rgba(5, 150, 105, 0.115);
+--grid-color: rgba(5, 150, 105, 0.16);
 }
 body {
-background-color: #FAFCFB;
+background-color: #F4FBF8;
 color: #111827;
 overflow-x: hidden;
 }
-/* Animated 28x28px Mint Grid Background (visibly glides every second) */
-.mint-grid-bg {
+/* Living Background Layer (z-0, always visible behind z-10 content) */
+#livingBgLayer {
+position: fixed;
+inset: 0;
+z-index: 0;
+pointer-events: none;
+overflow: hidden;
+}
+.living-grid {
+position: absolute;
+inset: -56px;
 background-image:
 linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
 linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
 background-size: 28px 28px;
-animation: gridDrift 8s linear infinite;
+animation: gridDrift 4.5s linear infinite;
 }
-/* Breathing Ambient Orbs */
+.living-scanline {
+position: absolute;
+left: 0;
+right: 0;
+height: 160px;
+background: linear-gradient(180deg, transparent 0%, rgba(16, 185, 129, 0.12) 50%, transparent 100%);
+animation: scanSweep 6s ease-in-out infinite;
+}
+@keyframes scanSweep {
+0% { transform: translateY(-180px); opacity: 0; }
+15% { opacity: 1; }
+85% { opacity: 1; }
+100% { transform: translateY(105vh); opacity: 0; }
+}
 .ambient-orb {
-position: fixed;
+position: absolute;
 border-radius: 9999px;
-filter: blur(78px);
-pointer-events: none;
-z-index: -1;
+filter: blur(65px);
 will-change: transform, opacity;
 }
 .orb-emerald {
-width: 420px;
-height: 420px;
-top: -110px;
-left: -90px;
-background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(167, 243, 208, 0.06) 65%, transparent 100%);
-animation: orbFloatA 12s ease-in-out infinite alternate;
+width: 480px;
+height: 480px;
+top: -100px;
+left: -80px;
+background: radial-gradient(circle, rgba(16, 185, 129, 0.36) 0%, rgba(110, 231, 183, 0.14) 55%, transparent 100%);
+animation: orbFloatA 8s ease-in-out infinite alternate;
 }
 .orb-amber {
-width: 380px;
-height: 380px;
-bottom: -90px;
-right: -80px;
-background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, rgba(16, 185, 129, 0.06) 65%, transparent 100%);
-animation: orbFloatB 15s ease-in-out infinite alternate;
+width: 440px;
+height: 440px;
+bottom: -80px;
+right: -60px;
+background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(16, 185, 129, 0.12) 55%, transparent 100%);
+animation: orbFloatB 10s ease-in-out infinite alternate;
+}
+.orb-mint {
+width: 360px;
+height: 360px;
+top: 42%;
+left: 52%;
+background: radial-gradient(circle, rgba(52, 211, 153, 0.26) 0%, rgba(167, 243, 208, 0.08) 60%, transparent 100%);
+animation: orbFloatC 9s ease-in-out infinite alternate;
 }
 @keyframes orbFloatA {
-0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
-50% { transform: translate3d(90px, 60px, 0) scale(1.14); opacity: 0.95; }
-100% { transform: translate3d(30px, 130px, 0) scale(0.96); opacity: 0.78; }
+0% { transform: translate3d(0, 0, 0) scale(1); }
+50% { transform: translate3d(130px, 80px, 0) scale(1.18); }
+100% { transform: translate3d(50px, 160px, 0) scale(0.95); }
 }
 @keyframes orbFloatB {
-0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.65; }
-50% { transform: translate3d(-100px, -70px, 0) scale(1.16); opacity: 0.92; }
-100% { transform: translate3d(-35px, -120px, 0) scale(0.95); opacity: 0.74; }
+0% { transform: translate3d(0, 0, 0) scale(1); }
+50% { transform: translate3d(-140px, -90px, 0) scale(1.2); }
+100% { transform: translate3d(-50px, -150px, 0) scale(0.94); }
+}
+@keyframes orbFloatC {
+0% { transform: translate3d(-50%, -50%, 0) scale(0.92); }
+50% { transform: translate3d(-35%, -62%, 0) scale(1.16); }
+100% { transform: translate3d(-65%, -38%, 0) scale(1.02); }
+}
+header, main, footer, #essayReaderView {
+position: relative;
+z-index: 10;
 }
 @media (prefers-reduced-motion: reduce) {
-.mint-grid-bg, .ambient-orb { animation: none !important; }
+.living-grid, .living-scanline, .ambient-orb { animation: none !important; }
 }
 @keyframes gridDrift {
 0% { background-position: 0px 0px; }
@@ -301,7 +338,7 @@ animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 /* Glass Card */
 .editorial-card {
-background: rgba(255, 255, 255, 0.92);
+background: rgba(255, 255, 255, 0.80);
 backdrop-filter: blur(10px);
 border: 1px solid rgba(5, 150, 105, 0.14);
 transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
@@ -313,11 +350,18 @@ box-shadow: 0 20px 38px -15px rgba(5, 150, 105, 0.14);
 }
 </style>
 </head>
-<body class="mint-grid-bg min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
-<!-- Ambient Living Background Orbs & Interactive Motion Canvas -->
-<div class="ambient-orb orb-emerald" aria-hidden="true"></div>
-<div class="ambient-orb orb-amber" aria-hidden="true"></div>
-<canvas id="motionCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-[45]"></canvas>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+<!-- Living Animated Background Layer (z-0) -->
+<div id="livingBgLayer" aria-hidden="true">
+  <div class="living-grid"></div>
+  <div class="ambient-orb orb-emerald"></div>
+  <div class="ambient-orb orb-amber"></div>
+  <div class="ambient-orb orb-mint"></div>
+  <div class="living-scanline"></div>
+  <canvas id="bgParticleCanvas" class="absolute inset-0 w-full h-full"></canvas>
+</div>
+<!-- Top-Layer Ghost Comet Mouse Trail & Click Ripple Canvas (z-55, always visible over cards) -->
+<canvas id="cometCanvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-[55]"></canvas>
 <!-- Reading Progress Bar (visible when reading an essay) -->
 <div id="readingProgressWrap" class="fixed top-0 left-0 right-0 h-1 bg-emerald-100/80 z-[60] hidden">
 <div id="readingProgressBar" class="h-full bg-emerald-600 transition-all duration-100" style="width: 0%"></div>
@@ -856,6 +900,6 @@ Esahuda memakai komposisi konten 60/40: 60% membedah psikologi harian, kelelahan
 <script src="assets/bgm-p1.js" defer></script>
 <script src="assets/bgm-p2.js" defer></script>
 <script src="app.js" defer></script>
-<script src="assets/motion.js" defer></script>
+<script src="assets/motion.js?v=29" defer></script>
 </body>
 </html>

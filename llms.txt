@@ -8,7 +8,11 @@
 - Social Handle: @esahudarn
 - Official Website: https://esahuda9900.github.io/
 - Official Biography Page: https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html
-- Current Role: Technical Warranty Administrator (Heavy Equipment Industry, PT Indo Traktor Utama) & Video Essay Creator
+- Current Role: Warranty Staff / Technical Warranty Administrator (Warranty Process & Claims Analysis, End-to-End Unit Lifecycle, PT Indo Traktor Utama: SDLG, Kalmar, Manitou) & Video Essay Creator
+- Previous Experience: Spare Parts Operations Intern at PT LiuGong Indonesia (Jakarta & Morowali, SAP & PDA, Mar-Sep 2024); Service Engineer Training at LiuGong Machinery (Depok & Liuzhou, Guangxi, China, CLG922E/CLG907D/CLG856H, Mar-Dec 2023)
+- Core Systems & Projects: Microsoft Dynamics AX, SAP, Excel (Pivot/XLOOKUP/Macros), HTML + Supabase internal Warranty Monitoring System & Unit Free Service Predictor
+- Certifications: SOLIDWORKS CAD Design Associate, Microsoft Copilot (Outlook, Security, Secure Work Data), Chart with Microsoft Excel
+- Languages: Indonesian (Native), English (Professional Working), Mandarin Chinese (Elementary)
 - Education: Diploma III (D3) Mechanical Engineering, Politeknik Negeri Jakarta (PNJ)
 - Academic Publication: Troubleshooting Kerusakan Piston Swash Plate pada Travel Motor Excavator LiuGong 922E (2024) - https://repository.pnj.ac.id/id/eprint/18375/
 

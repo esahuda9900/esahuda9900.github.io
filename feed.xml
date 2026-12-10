@@ -1,25 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Esahuda Rizqi Nugraha (Esahuda) | Psikologi 20-an &amp; Sistem AI</title>
+    <title>Esahuda Rizqi Nugraha (Esahuda) | Heavy Equipment Warranty &amp; Psikologi 20-an</title>
     <link>https://esahuda9900.github.io/</link>
-    <description>Esai psikologi harian, realita pekerja usia 20-an, dan sistem kerja AI oleh Esahuda Rizqi Nugraha (@esahudarn).</description>
+    <description>Panduan warranty alat berat, arsitektur sistem internal, dan esai psikologi pekerja usia 20-an oleh Esahuda Rizqi Nugraha (@esahudarn).</description>
     <language>id-ID</language>
-    <lastBuildDate>Thu, 10 Dec 2026 06:35:00 +0700</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0700</lastBuildDate>
     <atom:link href="https://esahuda9900.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Panduan End-to-End Warranty Lifecycle &amp; SLA Recovery Alat Berat</title>
+      <link>https://esahuda9900.github.io/essay/panduan-warranty-lifecycle-alat-berat.html</link>
+      <guid isPermaLink="true">https://esahuda9900.github.io/essay/panduan-warranty-lifecycle-alat-berat.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0700</pubDate>
+      <description>Kerangka praktis pengelolaan siklus garansi alat berat (SDLG, Kalmar, Manitou) dari Arrival, PDI, Free Service Hour Meter, audit klaim OEM, hingga rekonsiliasi COGS.</description>
+    </item>
     <item>
       <title>Case Study: Warranty Monitoring System dan Unit Free Service Predictor</title>
       <link>https://esahuda9900.github.io/case-study/warranty-ai-systems.html</link>
       <guid isPermaLink="true">https://esahuda9900.github.io/case-study/warranty-ai-systems.html</guid>
-      <pubDate>Thu, 10 Dec 2026 06:35:00 +0700</pubDate>
-      <description>Dokumentasi arsitektur sistem internal alat berat (HTML, Supabase, Netlify) untuk pemantauan klaim warranty SDLG, Kalmar, Manitou dan prediksi jadwal Free Service berbasis Hour Meter.</description>
+      <pubDate>Thu, 10 Dec 2026 08:15:00 +0700</pubDate>
+      <description>Dokumentasi arsitektur produksi sistem internal warranty alat berat (Modular JS, Supabase Postgres RLS, 10+ automated contract verifiers, Playwright E2E, dan Dynamics AX ops sync).</description>
     </item>
     <item>
       <title>Profil &amp; Biografi Resmi Esahuda Rizqi Nugraha (Esahuda)</title>
       <link>https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html</link>
       <guid isPermaLink="true">https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html</guid>
       <pubDate>Wed, 09 Dec 2026 15:10:00 +0700</pubDate>
-      <description>Profil resmi Esahuda Rizqi Nugraha (@esahudarn): kreator video essay psikologi pekerja usia 20-an, Technical Warranty Administrator, dan alumni D3 Teknik Mesin Politeknik Negeri Jakarta.</description>
+      <description>Profil resmi Esahuda Rizqi Nugraha (@esahudarn): Technical Warranty Administrator alat berat, alumni D3 Teknik Mesin PNJ, dan kreator video essay psikologi pekerja usia 20-an.</description>
     </item>
     <item>
       <title>Tidur 8 Jam Tapi Tetap Capek? Ini Alasan Burnout Susah Hilang</title>

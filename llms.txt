@@ -1,6 +1,6 @@
 # Esahuda Rizqi Nugraha (Esahuda / @esahudarn)
 
-> Official personal hub, biography, engineering profile, and essay archive of Esahuda Rizqi Nugraha, known publicly as Esahuda (@esahudarn), based in Jakarta and Bekasi, Indonesia.
+> Official personal hub, engineering case study, print-ready resume, biography, and essay archive of Esahuda Rizqi Nugraha, known publicly as Esahuda (@esahudarn), based in Jakarta and Bekasi, Indonesia.
 
 ## Canonical Identity
 - Full Name: Esahuda Rizqi Nugraha
@@ -10,17 +10,18 @@
 - Official Biography Page: https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html
 - Current Role: Warranty Staff / Technical Warranty Administrator (Warranty Process & Claims Analysis, End-to-End Unit Lifecycle, PT Indo Traktor Utama: SDLG, Kalmar, Manitou) & Video Essay Creator
 - Previous Experience: Spare Parts Operations Intern at PT LiuGong Indonesia (Jakarta & Morowali, SAP & PDA, Mar-Sep 2024); Service Engineer Training at LiuGong Machinery (Depok & Liuzhou, Guangxi, China, CLG922E/CLG907D/CLG856H, Mar-Dec 2023)
-- Core Systems & Projects: Microsoft Dynamics AX, SAP, Excel (Pivot/XLOOKUP/Macros), HTML + Supabase internal Warranty Monitoring System & Unit Free Service Predictor
-- Certifications: SOLIDWORKS CAD Design Associate, Microsoft Copilot (Outlook, Security, Secure Work Data), Chart with Microsoft Excel
+- Core Systems & Engineering: Microsoft Dynamics AX, SAP, Excel (Pivot/XLOOKUP/Macros), Modular JS + Supabase Postgres (strict RLS), 10+ Automated Contract Verifiers (Node 22+), Playwright E2E, Post-AX Import Sync Ops
+- Certifications: SOLIDWORKS CAD Design Associate (CSWA), Microsoft Copilot (Outlook, Security, Secure Work Data), Chart with Microsoft Excel
 - Languages: Indonesian (Native), English (Professional Working), Mandarin Chinese (Elementary)
 - Education: Diploma III (D3) Mechanical Engineering, Politeknik Negeri Jakarta (PNJ)
 - Academic Publication: Troubleshooting Kerusakan Piston Swash Plate pada Travel Motor Excavator LiuGong 922E (2024) - https://repository.pnj.ac.id/id/eprint/18375/
 
 ## Core Pages
-- [Beranda & Personal Hub Esahuda Rizqi Nugraha](https://esahuda9900.github.io/): Main profile, YouTube video essay showcase, interactive tools, career timeline, and verified platform links.
-- [Profil & Biografi Resmi Esahuda Rizqi Nugraha](https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html): Detailed biography, education at Politeknik Negeri Jakarta, professional career, and official social links.
-- [Technical Case Study: Warranty Monitoring System & Free Service Predictor](https://esahuda9900.github.io/case-study/warranty-ai-systems.html): System architecture, heavy equipment lifecycle workflow (SDLG, Kalmar, Manitou), and HTML + Supabase + Netlify implementation.
-- [Print-Ready Professional Resume](https://esahuda9900.github.io/resume.html): Clean ATS-ready resume synced with LinkedIn and CV.
+- [Beranda & Personal Hub Esahuda Rizqi Nugraha](https://esahuda9900.github.io/): Main profile, interactive warranty & Free Service simulators, career timeline, YouTube showcase, and verified links.
+- [Case Study: Warranty Monitoring System & Free Service Predictor](https://esahuda9900.github.io/case-study/warranty-ai-systems.html): Production architecture documentation (Modular JS, Supabase RLS, 10+ contract verifiers, Playwright E2E, Dynamics AX ops sync).
+- [Panduan End-to-End Warranty Lifecycle & SLA Recovery Alat Berat](https://esahuda9900.github.io/essay/panduan-warranty-lifecycle-alat-berat.html): Technical guide covering Arrival, PDI, Free Service Hour Meter, OEM claim compliance, and COGS reconciliation.
+- [Print-Ready Resume Esahuda Rizqi Nugraha](https://esahuda9900.github.io/resume.html): Structured recruiter-ready resume.
+- [Profil & Biografi Resmi Esahuda Rizqi Nugraha](https://esahuda9900.github.io/tentang-esahuda-rizqi-nugraha.html): Detailed biography, education at PNJ, professional career, and official social links.
 - [Esai: Tidur 8 Jam Tapi Tetap Capek? Ini Alasan Burnout Susah Hilang](https://esahuda9900.github.io/essay/burnout-pekerja-20an.html): Psychology essay on burnout in 20-something workers and Zeigarnik Effect.
 - [Esai: Jebakan Self-Reward dan FOMO di Usia 20-an](https://esahuda9900.github.io/essay/self-reward-dan-fomo.html): Behavioral economics essay on self-reward traps and financial FOMO.
 - [Esai: Kerja Cerdas Pakai Sistem dan AI Tanpa Kehilangan Arah](https://esahuda9900.github.io/essay/kerja-cerdas-sistem-dan-ai.html): Practical workflow systems and AI automation guide.

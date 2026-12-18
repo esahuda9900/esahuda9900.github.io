@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog 7 Skill Permanen PDF &amp; MCP Stack | Esahuda (@esahudarn)</title>
+  <meta name="description" content="Katalog resmi 7 panduan PDF skill permanen produksi konten video, carousel FYP, dan manajemen web lengkap dengan stack MCP oleh Esahuda Rizqi Nugraha (@esahudarn).">
+  <link rel="canonical" href="https://esahuda9900.github.io/skills.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/tailwind.min.css">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.10), transparent 34%),
+        #f8fafc;
+      color: #0f172a;
+      margin: 0;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(6, 95, 70, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 95, 70, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .skill-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #cbd5e1;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+      box-shadow: 0 18px 34px -20px rgba(6, 95, 70, 0.35);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.6rem;
+      border-radius: 9999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .mcp-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.3;
+      padding: 0.22rem 0.5rem;
+      border-radius: 0.45rem;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .bundle-card {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 58%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 1.5rem;
+      border-bottom: 5px solid #d97706;
+      grid-column: 1 / -1;
+    }
+    .btn-qris {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 0.8rem;
+      background: #065f46;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-qris:hover { background: #047857; }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 0.85rem;
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold:hover { background: #fbbf24; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.hidden { display: none; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 1.5rem;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Katalog 7 Skill Permanen PDF & MCP Stack",
+    "url": "https://esahuda9900.github.io/skills.html",
+    "author": {
+      "@type": "Person",
+      "name": "Esahuda Rizqi Nugraha",
+      "alternateName": "@esahudarn",
+      "url": "https://esahuda9900.github.io/"
+    }
+  }
+  </script>
+</head>
+<body class="grid-bg min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="index.html" class="inline-flex items-center gap-2 text-slate-900 font-black tracking-tight text-sm sm:text-base">
+        <span class="px-2 py-0.5 rounded bg-emerald-700 text-white font-mono text-xs">ESAHUDA.</span>
+        <span>Digital Library</span>
+      </a>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Beranda</a>
+        <a href="tentang-esahuda-rizqi-nugraha.html" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Tentang</a>
+        <a href="mailto:esahuda1122@gmail.com" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-8 py-10 sm:py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+      <div>
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 mb-2">[ DIGITAL LIBRARY // SKILL PDF &amp; MCP ]</div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+          Katalog 7 Skill Permanen <span class="font-serif italic font-normal text-emerald-700">Siap Pakai</span>
+        </h1>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-3xl leading-relaxed">
+          Kumpulan panduan produksi konten video, carousel FYP, dan manajemen website lengkap beserta stack MCP yang dipakai. Seluruh file PDF bersifat terkunci dan tidak disimpan di repositori publik, lalu dikirim privat setelah konfirmasi pembayaran QRIS (GoPay atau e-wallet lain).
+        </p>
+      </div>
+      <span class="lock-pill self-start md:self-auto">
+        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+        <span>Bayar QRIS (GoPay)</span>
+      </span>
+    </div>
+
+    <div class="skills-grid">
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">01 // 16:9 CHIBI 3D</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Disney 3D &amp; Chibi Storytelling Video</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Blueprint mini-dokumenter 16:9 "Memahami X dalam 8-10 Menit" aman YPP, palette-shift IP-safe, subtitle faster-whisper, dan varian TikTok 9:54.</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">image_gen</span>
+            <span class="mcp-chip">text_to_speech</span>
+            <span class="mcp-chip">music_gen</span>
+            <span class="mcp-chip">google:search</span>
+            <span class="mcp-chip">BrightBean MCP</span>
+            <span class="mcp-chip">Zernio MCP</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 01: Disney 3D & Chibi Storytelling Video" data-skill-meta="16:9, 2 Halaman PDF, IP-Safe + Ekspor TikTok 9:54" data-skill-mcps="image_gen, text_to_speech (Aoede), music_gen, google:search, faster-whisper, BrightBean & Zernio MCP">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">02 // 16:9 CINEMA</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Editorial Cinema Video Recreator</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Workflow bangun ulang visual dokumenter 1080p 30fps bergaya sinema bersih 35mm tanpa gimmick, dengan audio asli tetap utuh (-c:a copy).</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">youtube_mcp</span>
+            <span class="mcp-chip">image_gen</span>
+            <span class="mcp-chip">google</span>
+            <span class="mcp-chip">FFmpeg -c:a copy</span>
+            <span class="mcp-chip">Chromium CDP</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 02: Editorial Cinema Video Recreator" data-skill-meta="16:9 1080p, 2 Halaman PDF, Audio Asli Bit-Exact" data-skill-mcps="youtube_mcp, image_gen, google, FFmpeg (-c:a copy), Chromium CDP">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">03 // 9:16 CHIBI 2D</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Esahuda Chibi Story Video</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Cetak biru cerita pasangan 2D paper-cutout chibi 4 babak anaphora, kontinuitas 180 derajat, audio reff-first spektral, dan auto-cover 0,30s.</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">text_to_speech</span>
+            <span class="mcp-chip">music_gen</span>
+            <span class="mcp-chip">Canvas 2D</span>
+            <span class="mcp-chip">BrightBean MCP</span>
+            <span class="mcp-chip">Zernio MCP</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 03: Esahuda Chibi Story Video" data-skill-meta="9:16 720p, 2 Halaman PDF, 4 Babak Anaphora + Reff-First" data-skill-mcps="text_to_speech (Puck), music_gen, HTML5 Canvas 2D, Chromium CDP, FFmpeg, BrightBean & Zernio MCP">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">04 // 3 MODE ESSAY</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Esahuda Video Essay Style</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Panduan utama 3 mode video essay psikologi: Mode B (FYP Viral Cut 35mm), Mode A (Full 6-Act v21.0), dan Mode C (2D Chibi 1,1x loop mulus).</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">image_gen</span>
+            <span class="mcp-chip">text_to_speech</span>
+            <span class="mcp-chip">google:search</span>
+            <span class="mcp-chip">Google Drive MCP</span>
+            <span class="mcp-chip">music_gen</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 04: Esahuda Video Essay Style (3 Mode)" data-skill-meta="9:16 & 16:9, 2 Halaman PDF, Mode A/B/C Lengkap" data-skill-mcps="image_gen, text_to_speech (Puck), google:search, Google Drive MCP, music_gen, BrightBean & Zernio MCP">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">05 // FRAME-LOCKED</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Esahuda Ref Video Recreator</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Bangun ulang visual video referensi ke 35mm vertikal 1080x1920 terkunci per detik (maks 3s/shot) memakai OCR 2fps dan audio asli 48 kHz.</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">image_gen</span>
+            <span class="mcp-chip">Tesseract OCR</span>
+            <span class="mcp-chip">FFmpeg silencedetect</span>
+            <span class="mcp-chip">Chromium CDP</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 05: Esahuda Ref Video Recreator" data-skill-meta="9:16 1080x1920, 2 Halaman PDF, Sync Per Detik" data-skill-mcps="image_gen, Tesseract OCR (pytesseract), FFmpeg silencedetect, Chromium CDP">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">06 // 4:5 CAROUSEL</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Esahuda Quote Autopilot</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Formula copywriting FYP 60/40, renderer Python Pillow 2x (1080x1350 PNG), dan penjadwalan silang otomatis harian ke IG, FB, dan TikTok.</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">Zernio MCP</span>
+            <span class="mcp-chip">WoopSocial MCP</span>
+            <span class="mcp-chip">Pillow 2x Script</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 06: Esahuda Quote Autopilot (Carousel 3 Slide)" data-skill-meta="4:5 PNG, 2 Halaman PDF, Vox Minimalis & Autopilot" data-skill-mcps="Zernio MCP, WoopSocial Social Media MCP, Pillow (render_quote_card.py)">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="skill-card p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300">07 // WEB &amp; SEO</span>
+            <span class="lock-pill"><i data-lucide="lock" class="w-3 h-3"></i> Terkunci</span>
+          </div>
+          <h2 class="text-lg font-black text-slate-900 mb-1.5">Esahuda Personal Web Hub</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Workflow maintenance, optimasi PageSpeed, guardrail privasi, Tailwind statis, JSON-LD, llms.txt, dan deploy atomik GitHub Pages.</p>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Stack MCP &amp; Engine</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="mcp-chip">GitHub MCP Server</span>
+            <span class="mcp-chip">GSC MCP</span>
+            <span class="mcp-chip">Tailwind Statis</span>
+            <span class="mcp-chip">node --check</span>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100">
+          <button type="button" class="btn-qris" data-skill-name="Skill 07: Esahuda Personal Web Hub" data-skill-meta="Web & SEO, 2 Halaman PDF, GitHub Pages + GSC" data-skill-mcps="GitHub MCP Server, Google Search Console (GSC) MCP, Tailwind CSS Statis, node --check">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Buka Akses via QRIS</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="bundle-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-emerald-300 font-bold mb-1.5">[ PAKET LENGKAP // ALL-IN-ONE ]</div>
+          <h2 class="text-2xl font-black text-white mb-2">Bundle Lengkap 7 PDF Skill Permanen</h2>
+          <p class="text-sm text-emerald-100 leading-relaxed">Dapatkan seluruh 7 panduan PDF siap pakai (14 halaman total), lengkap dengan pemetaan stack MCP, aturan anti-error (gotchas), serta checklist QA sebelum rilis. Pembayaran via QRIS masuk ke GoPay setelah verifikasi.</p>
+        </div>
+        <div class="shrink-0">
+          <button type="button" class="btn-gold w-full md:w-auto" data-skill-name="Bundle Lengkap 7 PDF Skill Permanen" data-skill-meta="7 File PDF (14 Halaman Total) + Lengkap Semua Stack MCP" data-skill-mcps="Seluruh stack MCP dari Skill 01 hingga Skill 07">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>Pesan Bundle via QRIS</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/80 py-6 text-center text-xs text-slate-500">
+    &copy; 2026 Esahuda Rizqi Nugraha (@esahudarn). Seluruh file PDF dijual resmi dan dikirim secara privat setelah pembayaran QRIS.
+  </footer>
+
+  <div id="skillOrderModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="skillOrderTitle">
+    <div class="modal-box">
+      <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-4" style="background:#f2f7f5;">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-emerald-700 font-bold mb-1">Akses PDF Terkunci &middot; QRIS GoPay</div>
+          <h3 id="skillOrderTitle" class="text-lg font-black text-slate-900 leading-snug">Nama Skill</h3>
+          <p id="skillOrderMeta" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+        <button type="button" id="skillOrderClose" aria-label="Tutup" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">MCP &amp; Engine yang Dibahas</div>
+          <p id="skillOrderMcps" class="text-xs text-slate-700 leading-relaxed font-mono bg-slate-50 p-3 rounded-xl border border-slate-200"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+          <strong class="text-slate-900 block mb-1">Alur Pembukaan Akses via QRIS (GoPay):</strong>
+          1. Klik tombol email di bawah untuk meminta kode QRIS resmi &amp; nominal.<br>
+          2. Bayar pakai GoPay, DANA, OVO, ShopeePay, atau mobile banking apa pun.<br>
+          3. Balas dengan bukti bayar agar tautan unduh PDF privat dikirim ke email kamu.
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a id="skillOrderMail" href="mailto:esahuda1122@gmail.com" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Minta QRIS via Email</span>
+          </a>
+          <button type="button" id="skillOrderCopy" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span id="skillOrderCopyText">Salin Order</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-500 text-center">File PDF asli disimpan privat (bukan di repositori publik) untuk menjaga hak cipta.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script>
+  (function() {
+    var modal = document.getElementById('skillOrderModal');
+    var titleEl = document.getElementById('skillOrderTitle');
+    var metaEl = document.getElementById('skillOrderMeta');
+    var mcpsEl = document.getElementById('skillOrderMcps');
+    var mailEl = document.getElementById('skillOrderMail');
+    var closeBtn = document.getElementById('skillOrderClose');
+    var copyBtn = document.getElementById('skillOrderCopy');
+    var copyText = document.getElementById('skillOrderCopyText');
+    var lastOrderText = '';
+
+    function openModal(btn) {
+      var name = btn.getAttribute('data-skill-name') || 'Skill PDF Esahuda';
+      var meta = btn.getAttribute('data-skill-meta') || '';
+      var mcps = btn.getAttribute('data-skill-mcps') || '';
+      titleEl.textContent = name;
+      metaEl.textContent = meta;
+      mcpsEl.textContent = mcps;
+      lastOrderText = 'Halo Esahuda, saya mau beli ' + name + ' (' + meta + '). Mohon kirimkan kode QRIS GoPay dan total pembayarannya ya.';
+      var subj = encodeURIComponent('Order Skill PDF: ' + name);
+      var body = encodeURIComponent(lastOrderText + '\n\nEmail penerima PDF: ');
+      mailEl.setAttribute('href', 'mailto:esahuda1122@gmail.com?subject=' + subj + '&body=' + body);
+      copyText.textContent = 'Salin Order';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-skill-name]').forEach(function(btn) {
+      btn.addEventListener('click', function() { openModal(btn); });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        if (navigator.clipboard && lastOrderText) {
+          navigator.clipboard.writeText(lastOrderText).then(function() {
+            copyText.textContent = 'Tersalin!';
+            setTimeout(function() { copyText.textContent = 'Salin Order'; }, 1800);
+          });
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    });
+  })();
+  </script>
+</body>
+</html>
